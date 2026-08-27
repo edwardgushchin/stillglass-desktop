@@ -7,7 +7,7 @@ an item in the plan is not considered migrated.
 | Current source | Stillglass owner | Status | Evidence / remaining scope |
 | --- | --- | --- | --- |
 | Popup Glass v6 | Shell | Ported | Native popup blur module, stable geometry-only invalidation and shared Shell surfaces are in the pinned Shell revision. |
-| Silent Screenshot v1 | Shell / Desktop | Partially ported | Shell no longer paints a white flash. The external screenshot helper must keep its current guard until deployment can identify a running Stillglass build. |
+| Silent Screenshot v1 | Shell / Desktop | Ported | Shell no longer paints a white flash. The guarded helper recognizes native quiet mode only when the running Shell executable matches the installed Stillglass package marker. |
 | Ad-hoc Shell accent CSS | Shell | Ported | The current accent is a replaceable token, not part of the Stillglass identity. |
 | Ad-hoc GTK 3/4 CSS | GTK theme | Ported | Matte popovers, Nautilus sidebar, accent token and 180 ms interaction states are in the pinned GTK revision. |
 | Custom WhiteSur icon overlay | Icon theme | Ported | Custom application icons, the optional Firewatch folder palette and Adwaita panel overlay are staged and validated. |

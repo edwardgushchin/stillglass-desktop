@@ -13,6 +13,12 @@ packages and records the relevant GNOME settings. Dconf dumps are diagnostic
 evidence; rollback restores only settings that the installer owns, so unrelated
 changes made after installation are not overwritten.
 
+The installer also patches the existing guarded screenshot helper after making
+a private backup. Native quiet mode is accepted only when the session-bus owner
+of `org.gnome.Shell` is running from the current `/usr/bin/gnome-shell` and a
+valid Stillglass package revision marker exists. An old process whose executable
+was replaced on disk remains rejected until logout/login.
+
 ## Install
 
 1. Run `make package` and require all staging and package checks to pass.
@@ -35,4 +41,3 @@ with the active deployment; an explicit snapshot path may be supplied as the
 second argument. The script reinstalls the three cached official packages,
 removes the two uniquely named Stillglass data packages, restores captured
 settings and then requires a normal logout/login cycle.
-

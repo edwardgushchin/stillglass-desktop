@@ -1,0 +1,61 @@
+--- codex-screenshot
++++ codex-screenshot
+@@ -14,6 +14,12 @@
+ const EXTENSIONS_NAME = 'org.gnome.Shell.Extensions';
+ const EXTENSIONS_PATH = '/org/gnome/Shell/Extensions';
+ const EXTENSIONS_IFACE = 'org.gnome.Shell.Extensions';
++const DBUS_NAME = 'org.freedesktop.DBus';
++const DBUS_PATH = '/org/freedesktop/DBus';
++const DBUS_IFACE = 'org.freedesktop.DBus';
++const SHELL_NAME = 'org.gnome.Shell';
++const SHELL_EXECUTABLE = '/usr/bin/gnome-shell';
++const STILLGLASS_SHELL_MARKER = '/usr/share/stillglass/components/shell';
+ const QUIET_SOUND_THEME = 'CodexSilent';
+ 
+ const FLASH_GUARDS = [
+@@ -127,6 +133,35 @@
+     }
+ }
+ 
++function nativeStillglassIsActive(connection) {
++    try {
++        const reply = connection.call_sync(
++            DBUS_NAME,
++            DBUS_PATH,
++            DBUS_IFACE,
++            'GetConnectionUnixProcessID',
++            new GLib.Variant('(s)', [SHELL_NAME]),
++            new GLib.VariantType('(u)'),
++            Gio.DBusCallFlags.NONE,
++            5000,
++            null
++        );
++        const [pid] = reply.deepUnpack();
++        const runningExecutable = GLib.file_read_link(`/proc/${pid}/exe`);
++        if (runningExecutable !== SHELL_EXECUTABLE)
++            return false;
++
++        const [ok, contents] = GLib.file_get_contents(STILLGLASS_SHELL_MARKER);
++        if (!ok)
++            return false;
++
++        const revision = ByteArray.toString(contents).trim();
++        return /^[0-9a-f]{40}$/.test(revision);
++    } catch (_error) {
++        return false;
++    }
++}
++
+ function verifyQuietMode(connection) {
+     const soundSettings = new Gio.Settings({
+         schema_id: 'org.gnome.desktop.sound',
+@@ -137,7 +172,8 @@
+         );
+     }
+ 
+-    const flashGuardActive = FLASH_GUARDS.some(guard =>
++    const flashGuardActive = nativeStillglassIsActive(connection) ||
++        FLASH_GUARDS.some(guard =>
+         extensionIsActive(connection, guard.uuid) &&
+         stylesheetSuppressesFlash(guard.stylesheet)
+     );

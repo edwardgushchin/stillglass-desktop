@@ -98,6 +98,7 @@ packages=(
   "$(package_for stillglass-shell)"
 )
 
+"$STILLGLASS_SCRIPT_DIR/install-screenshot-guard.sh" --apply
 pkexec pacman -U --ask=4 --noconfirm "${packages[@]}"
 
 filtered_extensions="$(filter_ported_extensions)"

@@ -5,7 +5,8 @@ set -euo pipefail
 STILLGLASS_TEST_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 STILLGLASS_REPO_ROOT="$(cd -- "$STILLGLASS_TEST_DIR/.." && pwd)"
 
-for script in snapshot-live.sh install-live.sh rollback-live.sh live-status.sh; do
+for script in snapshot-live.sh install-live.sh rollback-live.sh live-status.sh \
+  install-screenshot-guard.sh; do
   bash -n "$STILLGLASS_REPO_ROOT/scripts/$script"
 done
 
@@ -29,6 +30,13 @@ grep -Fq 'pkexec pacman -U --ask=4 --noconfirm' \
   "$STILLGLASS_REPO_ROOT/scripts/install-live.sh"
 grep -Fq 'pkexec pacman -U --ask=4 --noconfirm' \
   "$STILLGLASS_REPO_ROOT/scripts/rollback-live.sh"
+grep -Fq 'install-screenshot-guard.sh" --apply' \
+  "$STILLGLASS_REPO_ROOT/scripts/install-live.sh"
+
+grep -Fq 'nativeStillglassIsActive' \
+  "$STILLGLASS_REPO_ROOT/integrations/codex-screenshot-stillglass.patch"
+grep -Fq "STILLGLASS_SCREENSHOT_BASE_SHA256=" \
+  "$STILLGLASS_REPO_ROOT/scripts/install-screenshot-guard.sh"
 
 if grep -Eq '(^|[[:space:]])sudo([[:space:]]|$)' \
   "$STILLGLASS_REPO_ROOT/scripts/"*-live.sh; then
