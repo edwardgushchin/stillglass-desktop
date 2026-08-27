@@ -1,0 +1,21 @@
+pkgname=stillglass-icon-theme
+pkgver=2026.08.27
+pkgrel=1
+pkgdesc='Stillglass icon family with Firewatch folders and symbolic tray glyphs'
+arch=('any')
+url='https://github.com/vinceliuice/WhiteSur-icon-theme'
+license=('GPL-3.0-or-later')
+depends=('hicolor-icon-theme')
+provides=('stillglass-desktop-icons')
+source=("stillglass-icon-theme-$pkgver.tar")
+sha256sums=('SKIP')
+
+_stillglass_revision=874f5c8e37a165ccd351c8251e16e4bd40e3c539
+
+package() {
+  cp -a "$srcdir/usr" "$pkgdir/"
+  install -d "$pkgdir/usr/share/stillglass/components"
+  printf '%s\n' "$_stillglass_revision" \
+    >"$pkgdir/usr/share/stillglass/components/icon-theme"
+}
+

@@ -43,3 +43,8 @@ actual GNOME session.
 its locked Git revision. `scripts/verify-stage.sh` checks the expected binaries,
 theme metadata, icon caches, SVGs and symlinks before any deployment code may
 consume those roots.
+
+The Arch recipes consume only those verified roots. Shell and Nautilus packages
+declare versioned `provides` and explicit conflicts with their upstream package
+names; Nautilus keeps its extension ABI in a separate package. Theme and icon
+packages have unique names and can coexist with the current WhiteSur files.

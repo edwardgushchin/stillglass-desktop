@@ -1,0 +1,59 @@
+pkgbase=stillglass-nautilus
+pkgname=(stillglass-nautilus stillglass-libnautilus-extension)
+pkgver=50.2.2
+pkgrel=1
+arch=('x86_64')
+url='https://apps.gnome.org/Nautilus/'
+license=('GPL-3.0-or-later')
+source=("stillglass-nautilus-$pkgver.tar")
+sha256sums=('SKIP')
+
+_stillglass_revision=c6592e9c7fce37ad685d0ba24720893955b7835d
+
+package_stillglass-nautilus() {
+  pkgdesc='Stillglass downstream GNOME Files'
+  groups=('gnome')
+  depends=(
+    cairo dconf gdk-pixbuf2 gexiv2 glib2 glibc glycin glycin-gtk4 gnome-autoar
+    gnome-desktop-4 graphene gst-plugins-base-libs gstreamer gtk4 gvfs
+    hicolor-icon-theme icu libadwaita libcloudproviders libgcc libportal
+    libportal-gtk4 libx11 localsearch pango tinysparql wayland
+    xdg-user-dirs-gtk "stillglass-libnautilus-extension=$pkgver-$pkgrel"
+  )
+  provides=("nautilus=$pkgver")
+  conflicts=('nautilus')
+
+  cp -a "$srcdir/usr" "$pkgdir/"
+  rm -rf \
+    "$pkgdir/usr/include" \
+    "$pkgdir/usr/lib/girepository-1.0" \
+    "$pkgdir/usr/lib/pkgconfig" \
+    "$pkgdir/usr/share/gir-1.0"
+  rm -f "$pkgdir"/usr/lib/libnautilus-extension.so*
+
+  install -d "$pkgdir/usr/share/stillglass/components"
+  printf '%s\n' "$_stillglass_revision" \
+    >"$pkgdir/usr/share/stillglass/components/nautilus"
+}
+
+package_stillglass-libnautilus-extension() {
+  pkgdesc='Stillglass Nautilus extension interface'
+  depends=(glib2 glibc libgcc)
+  provides=(
+    "libnautilus-extension=$pkgver"
+    'libnautilus-extension.so=4-64'
+  )
+  conflicts=('libnautilus-extension')
+
+  install -d "$pkgdir/usr/lib" "$pkgdir/usr/share"
+  cp -a "$srcdir/usr/include" "$pkgdir/usr/"
+  cp -a "$srcdir/usr/lib/girepository-1.0" "$pkgdir/usr/lib/"
+  cp -a "$srcdir/usr/lib/pkgconfig" "$pkgdir/usr/lib/"
+  cp -a "$srcdir"/usr/lib/libnautilus-extension.so* "$pkgdir/usr/lib/"
+  cp -a "$srcdir/usr/share/gir-1.0" "$pkgdir/usr/share/"
+
+  install -d "$pkgdir/usr/share/stillglass/components"
+  printf '%s\n' "$_stillglass_revision" \
+    >"$pkgdir/usr/share/stillglass/components/nautilus-library"
+}
+

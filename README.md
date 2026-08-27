@@ -34,7 +34,9 @@ coordinates them without hiding upstream ancestry.
 Run `make check` to validate the local repository topology, pinned revisions and
 the staging contract. Run `make stage` to build all four installable components
 into `dist/stage` without writing to the live system, and `make stage-check` to
-validate an existing staging tree. Run `make status` for a compact view of the
-five worktrees.
+validate an existing staging tree. `make package` wraps that verified output in
+five locally tracked pacman packages under `dist/packages/arch`; it still does
+not install anything. Run `make status` for a compact view of the five
+worktrees.
 See `docs/MIGRATION_STATUS.md` for the distinction between ported behavior and
 customizations that are still supplied by installed extensions.

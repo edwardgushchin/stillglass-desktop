@@ -1,0 +1,44 @@
+pkgname=stillglass-shell
+epoch=1
+pkgver=50.4
+pkgrel=1
+pkgdesc='Stillglass downstream GNOME Shell'
+arch=('x86_64')
+url='https://gitlab.gnome.org/GNOME/gnome-shell'
+license=('GPL-3.0-or-later')
+groups=('gnome')
+depends=(
+  accountsservice at-spi2-core bash cairo dconf gcr-4 gdk-pixbuf2 gjs glib2
+  glibc gnome-autoar gnome-desktop-4 gnome-session gnome-settings-daemon
+  graphene gsettings-desktop-schemas gtk4 hicolor-icon-theme ibus json-glib
+  libadwaita libcanberra-pulse libgcc libgdm libglvnd libgweather-4 libibus
+  libical libnm libnma-gtk4 libpipewire libpulse libsecret libsoup3 libx11
+  libxext libxfixes mutter pango polkit systemd-libs unzip upower webkitgtk-6.0
+  'libmutter-18.so=0-64'
+)
+optdepends=(
+  'evolution-data-server: Evolution calendar integration'
+  'gnome-bluetooth-3.0: Bluetooth support'
+  'gnome-control-center: System settings'
+  'gnome-disk-utility: Mount with keyfiles'
+  'gst-plugin-pipewire: Screen recording'
+  'gst-plugins-good: Screen recording'
+  'power-profiles-daemon: Power profile switching'
+  'python-gobject: gnome-shell-test-tool performance tester'
+  'python-simplejson: gnome-shell-test-tool performance tester'
+  'switcheroo-control: Multi-GPU support'
+)
+provides=("gnome-shell=$pkgver")
+conflicts=('gnome-shell')
+source=("stillglass-shell-$pkgver.tar")
+sha256sums=('SKIP')
+
+_stillglass_revision=db91e07b4d58ed2dc0ef95337906404a87f1251d
+
+package() {
+  cp -a "$srcdir/usr" "$pkgdir/"
+  install -d "$pkgdir/usr/share/stillglass/components"
+  printf '%s\n' "$_stillglass_revision" \
+    >"$pkgdir/usr/share/stillglass/components/shell"
+}
+

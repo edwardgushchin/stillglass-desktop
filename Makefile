@@ -1,9 +1,16 @@
-.PHONY: check stage stage-check status
+.PHONY: check package package-check stage stage-check status
 
 check:
 	./tests/test-layout.sh
 	./tests/test-lock.sh
+	./tests/test-packaging-contract.sh
 	./tests/test-stage-contract.sh
+
+package: stage
+	./scripts/package-arch.sh
+
+package-check:
+	./scripts/verify-packages.sh
 
 stage:
 	./scripts/stage.sh

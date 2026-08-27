@@ -3,4 +3,6 @@ build/
 dist/
 *.pkg.tar.*
 *.log
-
+packaging/arch/*/*.tar
+packaging/arch/*/pkg/
+packaging/arch/*/src/
