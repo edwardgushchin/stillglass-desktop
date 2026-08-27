@@ -17,7 +17,7 @@ an item in the plan is not considered migrated.
 | Just Perfection 36 | Shell | Pending | Only overlapping visual tokens are native; layout and startup behavior are not yet ported. |
 | AppIndicator | Shell / Icon theme | Pending | Behavior and the accepted monochrome tray overrides still come from the extension. |
 | Weather O'Clock 25 | Shell | Pending | Weather placement beside the clock still comes from the extension. |
-| Window Title Pro 14 | Shell | Pending reimplementation | Only the focused application name is enabled live. Reimplement that small behavior without copying code whose redistribution terms have not been established. |
+| Window Title Pro 14 | Shell | Ported by reimplementation | The pinned Shell revision provides only the enabled behavior: focused application name, AppMenu and a 120 ms crossfade. No extension source or unused feature table was copied. |
 | Nautilus first-frame blur workaround | Shell | Pending | Keep this Shell-side unless a cleaner upstream Nautilus lifecycle signal is demonstrated. |
 
 ## Acceptance boundary
