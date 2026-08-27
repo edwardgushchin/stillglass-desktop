@@ -81,7 +81,7 @@ verify_shell() {
   stage_dir="$(stage_directory shell)"
 
   require_executable "$stage_dir/usr/bin/gnome-shell"
-  require_file "$stage_dir/usr/libexec/gnome-shell-stillglass-locations-worker.js"
+  require_file "$stage_dir/usr/lib/gnome-shell-stillglass-locations-worker.js"
   require_file "$stage_dir/usr/share/gnome-shell/gnome-shell-theme.gresource"
   require_file "$stage_dir/usr/share/glib-2.0/schemas/org.gnome.shell.stillglass.dock.gschema.xml"
   require_file "$stage_dir/usr/share/glib-2.0/schemas/00_org.gnome.shell.stillglass.dock.gschema.override"
@@ -163,4 +163,3 @@ for component in "${requested_components[@]}"; do
 done
 
 printf 'Stillglass staged output is valid.\n'
-

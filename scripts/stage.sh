@@ -117,7 +117,8 @@ build_shell() {
   reset_below "$STILLGLASS_BUILD_ROOT" "$build_dir"
   reset_below "$STILLGLASS_STAGE_ROOT" "$stage_dir"
 
-  meson setup "$build_dir" "$source_dir" --prefix=/usr -Dman=false -Dtests=false
+  meson setup "$build_dir" "$source_dir" --prefix=/usr --libexecdir=lib \
+    -Dman=false -Dtests=false
   meson compile -C "$build_dir"
   DESTDIR="$stage_dir" meson install -C "$build_dir" --no-rebuild
   write_manifest shell "$stage_dir"
@@ -209,4 +210,3 @@ for component in "${requested_components[@]}"; do
 done
 
 "$STILLGLASS_SCRIPT_DIR/verify-stage.sh" "${requested_components[@]}"
-
