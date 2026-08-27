@@ -31,7 +31,10 @@ coordinates them without hiding upstream ancestry.
 - Mutter remains upstream; `gnome-rounded-blur` is used as the current blur
   provider until a compositor patch is proven necessary.
 
-Run `make check` to validate the local repository topology and pinned bases.
-Run `make status` for a compact view of the five worktrees.
+Run `make check` to validate the local repository topology, pinned revisions and
+the staging contract. Run `make stage` to build all four installable components
+into `dist/stage` without writing to the live system, and `make stage-check` to
+validate an existing staging tree. Run `make status` for a compact view of the
+five worktrees.
 See `docs/MIGRATION_STATUS.md` for the distinction between ported behavior and
 customizations that are still supplied by installed extensions.

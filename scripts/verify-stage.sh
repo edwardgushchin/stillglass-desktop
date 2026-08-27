@@ -1,0 +1,166 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+STILLGLASS_SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+STILLGLASS_REPO_ROOT="$(cd -- "$STILLGLASS_SCRIPT_DIR/.." && pwd)"
+STILLGLASS_STAGE_ROOT="${STILLGLASS_STAGE_ROOT:-$STILLGLASS_REPO_ROOT/dist/stage}"
+
+# shellcheck source=../config/components.lock
+source "$STILLGLASS_REPO_ROOT/config/components.lock"
+
+readonly STILLGLASS_COMPONENTS=(shell nautilus gtk icons)
+
+usage() {
+  cat <<'EOF'
+Usage: scripts/verify-stage.sh [COMPONENT ...]
+
+Verify staged Stillglass component trees without modifying the live desktop.
+With no component arguments, all components are verified.
+EOF
+}
+
+die() {
+  printf 'FAIL: %s\n' "$*" >&2
+  exit 1
+}
+
+require_file() {
+  [[ -f "$1" ]] || die "required staged file is missing: $1"
+}
+
+require_executable() {
+  [[ -x "$1" ]] || die "required staged executable is missing: $1"
+}
+
+assert_no_broken_links() {
+  local root="$1"
+  local broken
+  broken="$(find -L "$root" -type l -print -quit)"
+  [[ -z "$broken" ]] || die "broken staged symlink: $broken"
+}
+
+expected_revision() {
+  case "$1" in
+    shell) printf '%s\n' "$STILLGLASS_SHELL_REV" ;;
+    nautilus) printf '%s\n' "$STILLGLASS_NAUTILUS_REV" ;;
+    gtk) printf '%s\n' "$STILLGLASS_GTK_REV" ;;
+    icons) printf '%s\n' "$STILLGLASS_ICONS_REV" ;;
+    *) die "unknown component: $1" ;;
+  esac
+}
+
+stage_directory() {
+  case "$1" in
+    shell) printf '%s/shell-root\n' "$STILLGLASS_STAGE_ROOT" ;;
+    nautilus) printf '%s/nautilus-root\n' "$STILLGLASS_STAGE_ROOT" ;;
+    gtk) printf '%s/gtk-root\n' "$STILLGLASS_STAGE_ROOT" ;;
+    icons) printf '%s/icons-root\n' "$STILLGLASS_STAGE_ROOT" ;;
+    *) die "unknown component: $1" ;;
+  esac
+}
+
+verify_manifest() {
+  local component="$1"
+  local stage_dir="$2"
+  local manifest="$stage_dir/.stillglass-component"
+  local revision
+
+  revision="$(expected_revision "$component")"
+  require_file "$manifest"
+  grep -Fxq "STILLGLASS_COMPONENT=$component" "$manifest" || {
+    die "invalid component manifest: $manifest"
+  }
+  grep -Fxq "STILLGLASS_REVISION=$revision" "$manifest" || {
+    die "staged $component does not match its locked revision"
+  }
+}
+
+verify_shell() {
+  local stage_dir
+  stage_dir="$(stage_directory shell)"
+
+  require_executable "$stage_dir/usr/bin/gnome-shell"
+  require_file "$stage_dir/usr/libexec/gnome-shell-stillglass-locations-worker.js"
+  require_file "$stage_dir/usr/share/gnome-shell/gnome-shell-theme.gresource"
+  require_file "$stage_dir/usr/share/glib-2.0/schemas/org.gnome.shell.stillglass.dock.gschema.xml"
+  require_file "$stage_dir/usr/share/glib-2.0/schemas/00_org.gnome.shell.stillglass.dock.gschema.override"
+  verify_manifest shell "$stage_dir"
+  assert_no_broken_links "$stage_dir"
+}
+
+verify_nautilus() {
+  local stage_dir
+  stage_dir="$(stage_directory nautilus)"
+
+  require_executable "$stage_dir/usr/bin/nautilus"
+  require_file "$stage_dir/usr/lib/libnautilus-extension.so.4.1"
+  require_file "$stage_dir/usr/share/applications/org.gnome.Nautilus.desktop"
+  verify_manifest nautilus "$stage_dir"
+  assert_no_broken_links "$stage_dir"
+}
+
+verify_gtk() {
+  local stage_dir
+  local theme_dir
+  stage_dir="$(stage_directory gtk)"
+  theme_dir="$stage_dir/usr/share/themes/Stillglass-Dark"
+
+  require_file "$theme_dir/index.theme"
+  require_file "$theme_dir/gtk-3.0/gtk.css"
+  require_file "$theme_dir/gtk-4.0/gtk.css"
+  grep -Fq 'Stillglass' "$theme_dir/index.theme" || {
+    die "theme metadata is not branded Stillglass: $theme_dir/index.theme"
+  }
+  verify_manifest gtk "$stage_dir"
+  assert_no_broken_links "$stage_dir"
+}
+
+verify_icons() {
+  local stage_dir
+  local icon_root
+  local svg
+  local svg_count=0
+  local cache_count
+  stage_dir="$(stage_directory icons)"
+  icon_root="$stage_dir/usr/share/icons"
+
+  require_file "$icon_root/Stillglass-firewatch-dark/index.theme"
+  require_file "$icon_root/Stillglass-firewatch-dark-Adwaita-panel/index.theme"
+  cache_count="$(find "$icon_root" -name icon-theme.cache -type f | wc -l)"
+  [[ "$cache_count" == 6 ]] || die "expected 6 icon caches, found $cache_count"
+
+  while IFS= read -r -d '' svg; do
+    xmllint --noout "$svg"
+    ((svg_count += 1))
+  done < <(find "$icon_root/Stillglass-firewatch-dark/status/symbolic" \
+    -name 'stillglass-*-tray-symbolic.svg' -type f -print0)
+  [[ "$svg_count" == 5 ]] || die "expected 5 Stillglass tray glyphs, found $svg_count"
+
+  verify_manifest icons "$stage_dir"
+  assert_no_broken_links "$stage_dir"
+}
+
+if (($# > 0)) && [[ "$1" == -h || "$1" == --help ]]; then
+  usage
+  exit 0
+fi
+
+if (($# == 0)); then
+  requested_components=("${STILLGLASS_COMPONENTS[@]}")
+else
+  requested_components=("$@")
+fi
+
+for component in "${requested_components[@]}"; do
+  case "$component" in
+    shell|nautilus|gtk|icons) ;;
+    *) die "unknown component: $component" ;;
+  esac
+
+  "verify_$component"
+  printf 'PASS: staged %s\n' "$component"
+done
+
+printf 'Stillglass staged output is valid.\n'
+

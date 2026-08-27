@@ -38,3 +38,8 @@ Builds first target a staging directory. A live install requires an explicit
 backup, a tested rollback path, relevant automated checks and visual QA of the
 actual GNOME session.
 
+`scripts/stage.sh` creates one isolated root per installable component under
+`dist/stage`. Each root carries a deterministic manifest with the component and
+its locked Git revision. `scripts/verify-stage.sh` checks the expected binaries,
+theme metadata, icon caches, SVGs and symlinks before any deployment code may
+consume those roots.
