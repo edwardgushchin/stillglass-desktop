@@ -14,9 +14,9 @@ an item in the plan is not considered migrated.
 | Blur My Shell 72 | Shell | Partial | Popup blur is native. Panel, overview, lock screen, dock and the Nautilus-window blur lifecycle remain extension-owned. |
 | Dash to Dock 105 | Shell | Pending | Dock placement, multi-monitor behavior, visibility, indicators and counters still come from the extension. |
 | Flourish | Shell | Pending | Hover, press and launch icon motion still come from the extension. |
-| Just Perfection 36 | Shell | Pending | Only overlapping visual tokens are native; layout and startup behavior are not yet ported. |
+| Just Perfection 36 | Shell | Ported for the active profile | The pinned Shell revision owns the configured 32 px panel, icon and indicator metrics, 0.8 animation tempo, hidden workspace rail and popup, disabled workspace peek, and app-grid workspace suppression. Unused extension options were not copied. |
 | AppIndicator | Shell / Icon theme | Pending | Behavior and the accepted monochrome tray overrides still come from the extension. |
-| Weather O'Clock 25 | Shell | Pending | Weather placement beside the clock still comes from the extension. |
+| Weather O'Clock 25 | Shell | Ported by reimplementation | The pinned Shell revision shares the date menu's native weather client and renders its icon and temperature after the clock without extension settings or duplicate polling. |
 | Window Title Pro 14 | Shell | Ported by reimplementation | The pinned Shell revision provides only the enabled behavior: focused application name, AppMenu and a 120 ms crossfade. No extension source or unused feature table was copied. |
 | Nautilus first-frame blur workaround | Shell | Pending | Keep this Shell-side unless a cleaner upstream Nautilus lifecycle signal is demonstrated. |
 
