@@ -22,6 +22,16 @@ die() {
   exit 1
 }
 
+packages_are_installed_exactly() {
+  local expected
+  local installed
+
+  for expected in "$@"; do
+    installed="$(pacman -Qq "$expected" 2>/dev/null)" || return 1
+    [[ "$installed" == "$expected" ]] || return 1
+  done
+}
+
 record_setting() {
   local schema="$1"
   local key="$2"
@@ -63,7 +73,8 @@ for command in pacman gsettings dconf find; do
   command -v "$command" >/dev/null 2>&1 || die "required command is missing: $command"
 done
 
-pacman -Q gnome-shell nautilus libnautilus-extension >/dev/null || {
+packages_are_installed_exactly \
+  gnome-shell nautilus libnautilus-extension || {
   die 'official Shell and Nautilus packages are required for a fresh snapshot'
 }
 
@@ -104,4 +115,3 @@ dconf dump /org/gnome/desktop/interface/ >"$snapshot_dir/dconf-interface.ini"
 printf 'STILLGLASS_SNAPSHOT_VERSION=1\n' >"$snapshot_dir/snapshot-format"
 ln -sfn -- "$snapshot_id" "$STILLGLASS_SNAPSHOT_ROOT/latest"
 printf '%s\n' "$snapshot_dir"
-

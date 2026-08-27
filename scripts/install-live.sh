@@ -26,6 +26,16 @@ die() {
   exit 1
 }
 
+packages_are_installed_exactly() {
+  local expected
+  local installed
+
+  for expected in "$@"; do
+    installed="$(pacman -Qq "$expected" 2>/dev/null)" || return 1
+    [[ "$installed" == "$expected" ]] || return 1
+  done
+}
+
 package_for() {
   local expected_name="$1"
   local package
@@ -80,10 +90,11 @@ pacman -Q gnome-rounded-blur >/dev/null || {
 
 "$STILLGLASS_SCRIPT_DIR/verify-packages.sh"
 
-if pacman -Q gnome-shell nautilus libnautilus-extension >/dev/null 2>&1; then
+if packages_are_installed_exactly \
+  gnome-shell nautilus libnautilus-extension; then
   snapshot_dir="$($STILLGLASS_SCRIPT_DIR/snapshot-live.sh)"
-elif pacman -Q stillglass-shell stillglass-nautilus \
-  stillglass-libnautilus-extension >/dev/null 2>&1 && \
+elif packages_are_installed_exactly stillglass-shell stillglass-nautilus \
+  stillglass-libnautilus-extension && \
   [[ -f "$STILLGLASS_STATE_ROOT/active-snapshot" ]]; then
   snapshot_dir="$(<"$STILLGLASS_STATE_ROOT/active-snapshot")"
 else
