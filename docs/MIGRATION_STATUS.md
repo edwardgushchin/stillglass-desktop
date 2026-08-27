@@ -1,0 +1,27 @@
+# Live customization migration status
+
+This matrix distinguishes source that has actually been ported from behavior
+that is still supplied by an installed GNOME Shell extension. A local clone or
+an item in the plan is not considered migrated.
+
+| Current source | Stillglass owner | Status | Evidence / remaining scope |
+| --- | --- | --- | --- |
+| Popup Glass v6 | Shell | Ported | Native popup blur module, stable geometry-only invalidation and shared Shell surfaces are in the pinned Shell revision. |
+| Silent Screenshot v1 | Shell / Desktop | Partially ported | Shell no longer paints a white flash. The external screenshot helper must keep its current guard until deployment can identify a running Stillglass build. |
+| Ad-hoc Shell accent CSS | Shell | Ported | The current accent is a replaceable token, not part of the Stillglass identity. |
+| Ad-hoc GTK 3/4 CSS | GTK theme | Ported | Matte popovers, Nautilus sidebar, accent token and 180 ms interaction states are in the pinned GTK revision. |
+| Custom WhiteSur icon overlay | Icon theme | Ported | Custom application icons, the optional Firewatch folder palette and Adwaita panel overlay are staged and validated. |
+| Blur My Shell 72 | Shell | Partial | Popup blur is native. Panel, overview, lock screen, dock and the Nautilus-window blur lifecycle remain extension-owned. |
+| Dash to Dock 105 | Shell | Pending | Dock placement, multi-monitor behavior, visibility, indicators and counters still come from the extension. |
+| Flourish | Shell | Pending | Hover, press and launch icon motion still come from the extension. |
+| Just Perfection 36 | Shell | Pending | Only overlapping visual tokens are native; layout and startup behavior are not yet ported. |
+| AppIndicator | Shell / Icon theme | Pending | Behavior and the accepted monochrome tray overrides still come from the extension. |
+| Weather O'Clock 25 | Shell | Pending | Weather placement beside the clock still comes from the extension. |
+| Window Title Pro 14 | Shell | Pending reimplementation | Only the focused application name is enabled live. Reimplement that small behavior without copying code whose redistribution terms have not been established. |
+| Nautilus first-frame blur workaround | Shell | Pending | Keep this Shell-side unless a cleaner upstream Nautilus lifecycle signal is demonstrated. |
+
+## Acceptance boundary
+
+Nothing in this matrix implies that the downstream Shell, GTK theme or icon
+theme has been installed into the live session. A row becomes deployable only
+after a staged build, rollback preparation and visual QA of the running desktop.

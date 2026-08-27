@@ -33,4 +33,5 @@ coordinates them without hiding upstream ancestry.
 
 Run `make check` to validate the local repository topology and pinned bases.
 Run `make status` for a compact view of the five worktrees.
-
+See `docs/MIGRATION_STATUS.md` for the distinction between ported behavior and
+customizations that are still supplied by installed extensions.

@@ -1,7 +1,7 @@
 # Planned atomic patch stacks
 
-This file is an inventory, not a claim that the patches have already been
-ported.
+This file is the intended commit order. Actual migration state is tracked in
+`MIGRATION_STATUS.md` and pinned by `config/components.lock`.
 
 ## GNOME Shell
 
@@ -46,4 +46,3 @@ ported.
 2. Add staged builds and Arch package recipes.
 3. Add install, status, backup and rollback flows.
 4. Add integration tests and GNOME visual-QA scenarios.
-
