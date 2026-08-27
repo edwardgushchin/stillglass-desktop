@@ -40,3 +40,5 @@ not install anything. Run `make status` for a compact view of the five
 worktrees.
 See `docs/MIGRATION_STATUS.md` for the distinction between ported behavior and
 customizations that are still supplied by installed extensions.
+See `docs/DEPLOYMENT.md` for the guarded install, logout-time acceptance and
+package-backed rollback workflow.
