@@ -98,7 +98,7 @@ packages=(
   "$(package_for stillglass-shell)"
 )
 
-pkexec pacman -U --noconfirm "${packages[@]}"
+pkexec pacman -U --ask=4 --noconfirm "${packages[@]}"
 
 filtered_extensions="$(filter_ported_extensions)"
 gsettings set org.gnome.shell enabled-extensions "$filtered_extensions"
@@ -114,4 +114,3 @@ pacman -Q stillglass-shell stillglass-nautilus \
 
 printf 'Stillglass packages installed. Log out and back in before visual QA.\n'
 printf 'Rollback snapshot: %s\n' "$snapshot_dir"
-

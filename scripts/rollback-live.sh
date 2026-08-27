@@ -63,7 +63,7 @@ mapfile -d '' rollback_packages < <(find "$snapshot_dir/packages" -maxdepth 1 \
   die "expected 3 official rollback packages, found ${#rollback_packages[@]}"
 }
 
-pkexec pacman -U --noconfirm "${rollback_packages[@]}"
+pkexec pacman -U --ask=4 --noconfirm "${rollback_packages[@]}"
 
 stillglass_data_packages=()
 for package in stillglass-gtk-theme stillglass-icon-theme; do
@@ -95,4 +95,3 @@ fi
 
 printf '%s\n' "$snapshot_dir" >"$STILLGLASS_STATE_ROOT/last-rollback"
 printf 'Stillglass rollback applied. Log out and back in to load the official Shell.\n'
-

@@ -25,9 +25,9 @@ extension_count="$(grep -cv '^[[:space:]]*$' \
   exit 1
 }
 
-grep -Fq 'pkexec pacman -U --noconfirm' \
+grep -Fq 'pkexec pacman -U --ask=4 --noconfirm' \
   "$STILLGLASS_REPO_ROOT/scripts/install-live.sh"
-grep -Fq 'pkexec pacman -U --noconfirm' \
+grep -Fq 'pkexec pacman -U --ask=4 --noconfirm' \
   "$STILLGLASS_REPO_ROOT/scripts/rollback-live.sh"
 
 if grep -Eq '(^|[[:space:]])sudo([[:space:]]|$)' \
@@ -37,4 +37,3 @@ if grep -Eq '(^|[[:space:]])sudo([[:space:]]|$)' \
 fi
 
 printf 'Stillglass deployment contract is valid.\n'
-
