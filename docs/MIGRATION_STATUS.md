@@ -15,7 +15,7 @@ an item in the plan is not considered migrated.
 | Dash to Dock 105 | Shell | Pending | Dock placement, multi-monitor behavior, visibility, indicators and counters still come from the extension. |
 | Flourish | Shell | Pending | Hover, press and launch icon motion still come from the extension. |
 | Just Perfection 36 | Shell | Ported for the active profile | The pinned Shell revision owns the configured 32 px panel, icon and indicator metrics, 0.8 animation tempo, hidden workspace rail and popup, disabled workspace peek, and app-grid workspace suppression. Unused extension options were not copied. |
-| AppIndicator | Shell / Icon theme | Pending | Behavior and the accepted monochrome tray overrides still come from the extension. |
+| AppIndicator 65 | Shell / Icon theme | Ported | A GPL-attributed native StatusNotifierItem/DBusMenu host owns the accepted click roles, 16 px compact geometry and theme-name icon mapping. Five monochrome tray glyphs are installed by the pinned icon theme; no extension schema, preferences or absolute home paths are required. |
 | Weather O'Clock 25 | Shell | Ported by reimplementation | The pinned Shell revision shares the date menu's native weather client and renders its icon and temperature after the clock without extension settings or duplicate polling. |
 | Window Title Pro 14 | Shell | Ported by reimplementation | The pinned Shell revision provides only the enabled behavior: focused application name, AppMenu and a 120 ms crossfade. No extension source or unused feature table was copied. |
 | Nautilus first-frame blur workaround | Shell | Pending | Keep this Shell-side unless a cleaner upstream Nautilus lifecycle signal is demonstrated. |
