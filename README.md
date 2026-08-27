@@ -1,0 +1,36 @@
+# Stillglass
+
+Stillglass is a downstream GNOME desktop family focused on one coherent,
+calm, matte-glass surface across Shell, Files, menus, notifications, the dock,
+the GTK theme and icons.
+
+The name is intentionally independent of a particular accent color, wallpaper
+or light/dark palette. Those are replaceable design tokens.
+
+## Workspace
+
+The repositories are siblings under `/home/cybervupsen/Projects/stillglass`:
+
+| Repository | Responsibility |
+| --- | --- |
+| `stillglass-shell` | GNOME Shell downstream and native integrations |
+| `stillglass-nautilus` | GNOME Files downstream, only where application code is required |
+| `stillglass-gtk-theme` | GTK 3/4 and libadwaita-facing visual layer |
+| `stillglass-icon-theme` | Stillglass icon family derived from WhiteSur |
+| `stillglass-desktop` | Versions, integration, packaging, tests, install and rollback |
+
+Each component keeps its own Git history and atomic patch stack. This repository
+coordinates them without hiding upstream ancestry.
+
+## Current baseline
+
+- GNOME Shell `50.4`
+- Nautilus `50.2.2`
+- WhiteSur GTK commit `624045178d42eebe77652ba0411b09c70d29546d`
+- WhiteSur icons commit `0d8407c70512fa46b055b586f7c9c19457d0d757`
+- Mutter remains upstream; `gnome-rounded-blur` is used as the current blur
+  provider until a compositor patch is proven necessary.
+
+Run `make check` to validate the local repository topology and pinned bases.
+Run `make status` for a compact view of the five worktrees.
+
