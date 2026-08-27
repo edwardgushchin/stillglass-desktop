@@ -58,6 +58,7 @@ icon_package="$(package_for stillglass-icon-theme)"
 
 require_metadata "$shell_package" 'conflict = gnome-shell'
 require_metadata "$shell_package" 'provides = gnome-shell=50.4'
+require_metadata "$shell_package" 'depend = gnome-rounded-blur'
 require_package_file "$shell_package" 'usr/bin/gnome-shell'
 require_package_file "$shell_package" 'usr/share/stillglass/components/shell'
 

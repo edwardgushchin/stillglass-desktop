@@ -10,7 +10,7 @@ groups=('gnome')
 depends=(
   accountsservice at-spi2-core bash cairo dconf gcr-4 gdk-pixbuf2 gjs glib2
   glibc gnome-autoar gnome-desktop-4 gnome-session gnome-settings-daemon
-  graphene gsettings-desktop-schemas gtk4 hicolor-icon-theme ibus json-glib
+  gnome-rounded-blur graphene gsettings-desktop-schemas gtk4 hicolor-icon-theme ibus json-glib
   libadwaita libcanberra-pulse libgcc libgdm libglvnd libgweather-4 libibus
   libical libnm libnma-gtk4 libpipewire libpulse libsecret libsoup3 libx11
   libxext libxfixes mutter pango polkit systemd-libs unzip upower webkitgtk-6.0
@@ -41,4 +41,3 @@ package() {
   printf '%s\n' "$_stillglass_revision" \
     >"$pkgdir/usr/share/stillglass/components/shell"
 }
-
