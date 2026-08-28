@@ -127,6 +127,7 @@ verify_icons() {
 
   require_file "$icon_root/Stillglass-firewatch-dark/index.theme"
   require_file "$icon_root/Stillglass-firewatch-dark-Adwaita-panel/index.theme"
+  require_file "$icon_root/Stillglass-firewatch-dark/status/symbolic/stillglass-qbittorrent-tray-symbolic.svg"
   cache_count="$(find "$icon_root" -name icon-theme.cache -type f | wc -l)"
   [[ "$cache_count" == 6 ]] || die "expected 6 icon caches, found $cache_count"
 
@@ -135,7 +136,7 @@ verify_icons() {
     ((svg_count += 1))
   done < <(find "$icon_root/Stillglass-firewatch-dark/status/symbolic" \
     -name 'stillglass-*-tray-symbolic.svg' -type f -print0)
-  [[ "$svg_count" == 5 ]] || die "expected 5 Stillglass tray glyphs, found $svg_count"
+  [[ "$svg_count" == 6 ]] || die "expected 6 Stillglass tray glyphs, found $svg_count"
 
   verify_manifest icons "$stage_dir"
   assert_no_broken_links "$stage_dir"
