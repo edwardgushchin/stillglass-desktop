@@ -32,5 +32,6 @@ check_revision Shell "$STILLGLASS_SHELL_DIR" "$STILLGLASS_SHELL_REV"
 check_revision Nautilus "$STILLGLASS_NAUTILUS_DIR" "$STILLGLASS_NAUTILUS_REV"
 check_revision GTK "$STILLGLASS_GTK_DIR" "$STILLGLASS_GTK_REV"
 check_revision Icons "$STILLGLASS_ICONS_DIR" "$STILLGLASS_ICONS_REV"
+check_revision Telegram "$STILLGLASS_TELEGRAM_DIR" "$STILLGLASS_TELEGRAM_REV"
 
 printf 'Stillglass component lock matches the workspace.\n'

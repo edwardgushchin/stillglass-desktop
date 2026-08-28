@@ -17,6 +17,7 @@ The repositories are siblings under `/home/cybervupsen/Projects/stillglass`:
 | `stillglass-nautilus` | GNOME Files downstream, only where application code is required |
 | `stillglass-gtk-theme` | GTK 3/4 and libadwaita-facing visual layer |
 | `stillglass-icon-theme` | Stillglass icon family derived from WhiteSur |
+| `stillglass-telegram-desktop` | Telegram Desktop downstream source and upstream-ready patch stack |
 | `stillglass-desktop` | Versions, integration, packaging, tests, install and rollback |
 
 Each component keeps its own Git history and atomic patch stack. This repository
@@ -36,7 +37,7 @@ the staging contract. Run `make stage` to build all four installable components
 into `dist/stage` without writing to the live system, and `make stage-check` to
 validate an existing staging tree. `make package` wraps that verified output in
 five locally tracked pacman packages under `dist/packages/arch`; it still does
-not install anything. Run `make status` for a compact view of the five
+not install anything. Run `make status` for a compact view of the six
 worktrees.
 See `docs/MIGRATION_STATUS.md` for the distinction between ported behavior and
 customizations that are still supplied by installed extensions.
@@ -48,3 +49,6 @@ window decoration. Run `make telegram-package` to build the separately pinned
 `telegram-desktop` recipe with the Stillglass shadow-gutter patch. This target
 does not install the result and intentionally stays outside the normal five
 desktop component packages.
+The source commit lives in the sibling `stillglass-telegram-desktop` repository;
+`make check` verifies that its diff is byte-for-byte identical to the packaged
+patch. See `docs/TELEGRAM_DOWNSTREAM.md` for the update and upstream PR workflow.
