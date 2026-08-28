@@ -32,5 +32,5 @@ show_repo Shell "$STILLGLASS_SHELL_DIR"
 show_repo Nautilus "$STILLGLASS_NAUTILUS_DIR"
 show_repo GTK "$STILLGLASS_GTK_DIR"
 show_repo Icons "$STILLGLASS_ICONS_DIR"
-show_repo Telegram "$STILLGLASS_TELEGRAM_DIR"
 show_repo Desktop "$(basename -- "$STILLGLASS_REPO_ROOT")"
+

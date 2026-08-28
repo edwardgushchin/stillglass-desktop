@@ -6,7 +6,6 @@ check:
 	./tests/test-deployment-contract.sh
 	./tests/test-packaging-contract.sh
 	./tests/test-stage-contract.sh
-	./tests/test-telegram-patch.sh
 
 live-status:
 	./scripts/live-status.sh

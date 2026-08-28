@@ -1,6 +1,6 @@
 # Stillglass repository rules
 
-- Keep the sibling repositories independent. Do not turn the workspace root
+- Keep the five sibling repositories independent. Do not turn the workspace root
   into a monorepo and do not vendor one sibling inside another.
 - Keep the official source remote named `upstream`. Downstream publication may
   later use `origin`, but it must never replace `upstream`.
@@ -18,3 +18,4 @@
   home paths, generated package files or Codex diary data.
 - Use `pnpm` for any future Node.js tooling and ask before adding a production
   dependency.
+
