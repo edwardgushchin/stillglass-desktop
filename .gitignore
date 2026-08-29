@@ -6,5 +6,3 @@ dist/
 packaging/arch/*/*.tar
 packaging/arch/*/pkg/
 packaging/arch/*/src/
-packaging/arch/telegram/td/
-packaging/arch/telegram/tdesktop-*-full.tar.gz

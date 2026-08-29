@@ -9,7 +9,6 @@ STILLGLASS_REPO_ROOT="$(cd -- "$STILLGLASS_TEST_DIR/.." && pwd)"
 source "$STILLGLASS_REPO_ROOT/config/components.lock"
 
 bash -n "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
-bash -n "$STILLGLASS_REPO_ROOT/scripts/package-telegram-arch.sh"
 bash -n "$STILLGLASS_REPO_ROOT/scripts/verify-packages.sh"
 
 check_recipe_revision() {
@@ -40,26 +39,16 @@ check_recipe_revision nautilus "$STILLGLASS_NAUTILUS_REV"
 check_recipe_revision gtk-theme "$STILLGLASS_GTK_REV"
 check_recipe_revision icon-theme "$STILLGLASS_ICONS_REV"
 
-(
-  cd -- "$STILLGLASS_REPO_ROOT/packaging/arch/telegram"
-  makepkg --printsrcinfo >/dev/null
-)
-
-grep -Fq 'botWebViewShellShadowPadding: margins(0px, 0px, 0px, 0px);' \
-  "$STILLGLASS_REPO_ROOT/packaging/arch/telegram/0001-linux-mini-app-remove-shadow-gutter.patch" || {
-    printf 'FAIL: Telegram recipe does not remove the external shell shadow gutter\n' >&2
-    exit 1
-  }
-
 if grep -Eq '(^|[[:space:]])(sudo|pkexec)([[:space:]]|$)' \
   "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"; then
   printf 'FAIL: packaging must not escalate privileges\n' >&2
   exit 1
 fi
 
-if grep -Eq '(^|[[:space:]])(sudo|pkexec)([[:space:]]|$)' \
-  "$STILLGLASS_REPO_ROOT/scripts/package-telegram-arch.sh"; then
-  printf 'FAIL: Telegram packaging must not escalate privileges\n' >&2
+if [[ -e "$STILLGLASS_REPO_ROOT/packaging/arch/telegram" ]] ||
+   [[ -e "$STILLGLASS_REPO_ROOT/scripts/package-telegram-arch.sh" ]] ||
+   grep -Fq 'telegram-package' "$STILLGLASS_REPO_ROOT/Makefile"; then
+  printf 'FAIL: external Telegram packaging must stay outside Stillglass\n' >&2
   exit 1
 fi
 

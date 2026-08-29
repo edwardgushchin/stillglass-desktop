@@ -1,4 +1,4 @@
-.PHONY: check live-status package package-check stage stage-check status telegram-package
+.PHONY: check live-status package package-check stage stage-check status
 
 check:
 	./tests/test-layout.sh
@@ -24,6 +24,3 @@ stage-check:
 
 status:
 	./scripts/status.sh
-
-telegram-package:
-	./scripts/package-telegram-arch.sh

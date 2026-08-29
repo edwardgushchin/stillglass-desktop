@@ -42,9 +42,3 @@ See `docs/MIGRATION_STATUS.md` for the distinction between ported behavior and
 customizations that are still supplied by installed extensions.
 See `docs/DEPLOYMENT.md` for the guarded install, logout-time acceptance and
 package-backed rollback workflow.
-
-The Telegram Mini App shell is an application-owned surface rather than GTK
-window decoration. Run `make telegram-package` to build the separately pinned
-`telegram-desktop` recipe with the Stillglass shadow-gutter patch. This target
-does not install the result and intentionally stays outside the normal five
-desktop component packages.
