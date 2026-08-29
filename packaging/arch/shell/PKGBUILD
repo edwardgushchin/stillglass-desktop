@@ -1,7 +1,7 @@
 pkgname=stillglass-shell
 epoch=1
 pkgver=50.4
-pkgrel=18
+pkgrel=19
 pkgdesc='Stillglass downstream GNOME Shell'
 arch=('x86_64')
 url='https://gitlab.gnome.org/GNOME/gnome-shell'
@@ -33,7 +33,7 @@ conflicts=('gnome-shell')
 source=("stillglass-shell-$pkgver.tar")
 sha256sums=('SKIP')
 
-_stillglass_revision=ff65f1ea72808e3aad89e323f3bf65b1aaf046a9
+_stillglass_revision=ea9b2b1e0f948f64913a55ca515f5c11a7bde059
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
