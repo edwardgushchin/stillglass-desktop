@@ -11,6 +11,8 @@ sha256sums=('SKIP')
 _stillglass_revision=84c947c951f2fe30f5db3d0e3381518cae10736a
 
 package_stillglass-nautilus() {
+  local source_path
+
   pkgdesc='Stillglass downstream GNOME Files'
   groups=('gnome')
   depends=(
@@ -23,13 +25,15 @@ package_stillglass-nautilus() {
   provides=("nautilus=$pkgver")
   conflicts=('nautilus')
 
-  cp -a "$srcdir/usr" "$pkgdir/"
-  rm -rf \
-    "$pkgdir/usr/include" \
-    "$pkgdir/usr/lib/girepository-1.0" \
-    "$pkgdir/usr/lib/pkgconfig" \
-    "$pkgdir/usr/share/gir-1.0"
-  rm -f "$pkgdir"/usr/lib/libnautilus-extension.so*
+  install -d "$pkgdir/usr/lib" "$pkgdir/usr/share"
+  cp -a "$srcdir/usr/bin" "$pkgdir/usr/"
+  cp -a "$srcdir/usr/lib/nautilus" "$pkgdir/usr/lib/"
+  for source_path in "$srcdir/usr/share/"*; do
+    case "${source_path##*/}" in
+      gir-1.0) continue ;;
+    esac
+    cp -a "$source_path" "$pkgdir/usr/share/"
+  done
 
   install -d "$pkgdir/usr/share/stillglass/components"
   printf '%s\n' "$_stillglass_revision" \

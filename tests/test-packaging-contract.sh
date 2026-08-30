@@ -42,6 +42,14 @@ check_recipe_revision icon-theme "$STILLGLASS_ICONS_REV"
 grep -Fxq "options=('!strip')" \
   "$STILLGLASS_REPO_ROOT/packaging/arch/icon-theme/PKGBUILD"
 
+nautilus_recipe="$STILLGLASS_REPO_ROOT/packaging/arch/nautilus/PKGBUILD"
+if grep -Eq 'rm[[:space:]]+-[^[:space:]]*r' "$nautilus_recipe"; then
+  printf 'FAIL: Nautilus split package must not recursively prune inside fakeroot\n' >&2
+  exit 1
+fi
+grep -Fq 'for source_path in "$srcdir/usr/share/"*; do' "$nautilus_recipe"
+grep -Fq 'gir-1.0) continue ;;' "$nautilus_recipe"
+
 if grep -Eq '(^|[[:space:]])(sudo|pkexec)([[:space:]]|$)' \
   "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"; then
   printf 'FAIL: packaging must not escalate privileges\n' >&2
