@@ -172,8 +172,9 @@ build_icons() {
   "$source_dir/install.sh" \
     --dest "$stage_dir/usr/share/icons" \
     --name Stillglass \
-    --theme firewatch \
-    --adwaita-panel
+    --theme default \
+    --folder-palette firewatch \
+    --panel
   write_manifest icons "$stage_dir"
 }
 

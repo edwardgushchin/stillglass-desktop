@@ -137,29 +137,52 @@ verify_icons() {
   local svg
   local svg_count=0
   local cache_count
+  local actual_themes
+  local expected_themes
   stage_dir="$(stage_directory icons)"
   icon_root="$stage_dir/usr/share/icons"
-  base_theme="$icon_root/Stillglass-firewatch-dark"
-  overlay_theme="$icon_root/Stillglass-firewatch-dark-Adwaita-panel"
+  base_theme="$icon_root/Stillglass-dark"
+  overlay_theme="$icon_root/Stillglass-dark-panel"
+
+  expected_themes=$'Stillglass\nStillglass-dark\nStillglass-dark-panel\nStillglass-light\nStillglass-light-panel\nStillglass-panel'
+  actual_themes="$(find "$icon_root" -mindepth 1 -maxdepth 1 -type d \
+    -printf '%f\n' | sort)"
+  [[ "$actual_themes" == "$expected_themes" ]] || {
+    die "unexpected staged icon themes: $actual_themes"
+  }
 
   require_file "$base_theme/index.theme"
   require_file "$overlay_theme/index.theme"
-  grep -Fxq 'Inherits=Stillglass-firewatch-dark,hicolor' \
-    "$overlay_theme/index.theme" || {
-    die 'Adwaita panel overlay does not inherit the Firewatch base theme'
+  grep -Fxq 'Name=Stillglass-dark' "$base_theme/index.theme" || {
+    die 'base icon theme does not expose the canonical Stillglass-dark name'
   }
+  grep -Fxq 'Name=Stillglass-dark-panel' "$overlay_theme/index.theme" || {
+    die 'panel overlay does not expose the canonical Stillglass-dark-panel name'
+  }
+  grep -Fxq 'Inherits=Stillglass-dark,hicolor' \
+    "$overlay_theme/index.theme" || {
+    die 'panel overlay does not inherit the Stillglass-dark base theme'
+  }
+  if find "$icon_root" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' |
+    grep -Eiq '(firewatch|adwaita)'; then
+    die 'staged icon theme directory exposes a palette or upstream name'
+  fi
+  if grep -Eih '^Name=.*(firewatch|adwaita)' "$icon_root"/*/index.theme |
+    grep -q .; then
+    die 'staged icon theme metadata exposes a palette or upstream name'
+  fi
   for folder_name in folder folder-documents folder-downloads folder-music \
     folder-pictures folder-videos; do
     folder_path="$base_theme/places/scalable/$folder_name.svg"
     require_file "$folder_path"
     resolved_folder="$(realpath -- "$folder_path")"
     [[ "$resolved_folder" == "$base_theme/"* ]] || {
-      die "Firewatch folder resolves outside its theme: $folder_path"
+      die "Stillglass folder resolves outside its theme: $folder_path"
     }
     xmllint --noout "$resolved_folder"
     for color in '#F1A461' '#F7B36D' '#E16F33'; do
       grep -Fq "$color" "$resolved_folder" || {
-        die "$folder_name is missing Firewatch color $color"
+        die "$folder_name is missing Stillglass color $color"
       }
     done
   done

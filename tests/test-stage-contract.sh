@@ -20,7 +20,7 @@ grep -Fq 'FAKEROOTDONTTRYCHOWN=1 \' \
   "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
 
 grep -Fq "const stillglassIconTheme =" "$STILLGLASS_F5_RUNNER"
-grep -Fq "'Stillglass-firewatch-dark-Adwaita-panel'" "$STILLGLASS_F5_RUNNER"
+grep -Fq "'Stillglass-dark-panel'" "$STILLGLASS_F5_RUNNER"
 grep -Fq "const defaultGridZoom = 'small-plus';" "$STILLGLASS_F5_RUNNER"
 grep -Fq "path.join(configDir, 'gtk-4.0')" "$STILLGLASS_F5_RUNNER"
 grep -Fq 'gtk-icon-theme-name=${stillglassIconTheme}' "$STILLGLASS_F5_RUNNER"
@@ -28,6 +28,14 @@ grep -Fq "'org.gnome.nautilus.icon-view', 'default-zoom-level'," \
   "$STILLGLASS_F5_RUNNER"
 if grep -Fq 'gtk-application-prefer-dark-theme' "$STILLGLASS_F5_RUNNER"; then
   printf 'FAIL: F5 must use color-scheme instead of unsupported libadwaita GTK setting\n' >&2
+  exit 1
+fi
+
+grep -Fq -- '--folder-palette firewatch' \
+  "$STILLGLASS_REPO_ROOT/scripts/stage.sh"
+grep -Fq -- '--panel' "$STILLGLASS_REPO_ROOT/scripts/stage.sh"
+if grep -Fq -- '--theme firewatch' "$STILLGLASS_REPO_ROOT/scripts/stage.sh"; then
+  printf 'FAIL: folder palette must not be encoded in the public theme name\n' >&2
   exit 1
 fi
 

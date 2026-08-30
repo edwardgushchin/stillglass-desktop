@@ -70,11 +70,26 @@ require_package_file "$nautilus_library_package" 'usr/lib/libnautilus-extension.
 
 require_package_file "$gtk_package" 'usr/share/themes/Stillglass-Dark/index.theme'
 require_package_file "$icon_package" \
-  'usr/share/icons/Stillglass-firewatch-dark-Adwaita-panel/index.theme'
+  'usr/share/icons/Stillglass-dark-panel/index.theme'
 require_package_file "$icon_package" \
-  'usr/share/icons/Stillglass-firewatch-dark/places/scalable/folder.svg'
+  'usr/share/icons/Stillglass-dark/places/scalable/folder.svg'
 require_package_file "$icon_package" \
-  'usr/share/icons/Stillglass-firewatch-dark/places/scalable/folder-documents.svg'
+  'usr/share/icons/Stillglass-dark/places/scalable/folder-documents.svg'
+bsdtar -xOf "$icon_package" \
+  'usr/share/icons/Stillglass-dark/index.theme' | \
+  grep -Fxq 'Name=Stillglass-dark' || {
+  die 'icon package base theme does not expose the canonical name'
+}
+bsdtar -xOf "$icon_package" \
+  'usr/share/icons/Stillglass-dark-panel/index.theme' | \
+  grep -Fxq 'Name=Stillglass-dark-panel' || {
+  die 'icon package panel overlay does not expose the canonical name'
+}
+icon_package_listing="$(bsdtar -tf "$icon_package")"
+if grep -Eiq '^usr/share/icons/[^/]*(firewatch|adwaita)(/|$)' \
+  <<<"$icon_package_listing"; then
+  die 'icon package exposes a palette or upstream name in a theme directory'
+fi
 
 for package in "${packages[@]}"; do
   if bsdtar -tf "$package" | grep -Fq '.stillglass-component'; then

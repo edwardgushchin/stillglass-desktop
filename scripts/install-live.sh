@@ -116,7 +116,7 @@ filtered_extensions="$(filter_ported_extensions)"
 gsettings set org.gnome.shell enabled-extensions "$filtered_extensions"
 gsettings set org.gnome.desktop.interface gtk-theme 'Stillglass-Dark'
 gsettings set org.gnome.desktop.interface icon-theme \
-  'Stillglass-firewatch-dark-Adwaita-panel'
+  'Stillglass-dark-panel'
 
 mkdir -p -m 0700 -- "$STILLGLASS_STATE_ROOT"
 printf '%s\n' "$snapshot_dir" >"$STILLGLASS_STATE_ROOT/active-snapshot"
