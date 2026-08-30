@@ -39,6 +39,9 @@ check_recipe_revision nautilus "$STILLGLASS_NAUTILUS_REV"
 check_recipe_revision gtk-theme "$STILLGLASS_GTK_REV"
 check_recipe_revision icon-theme "$STILLGLASS_ICONS_REV"
 
+grep -Fxq "options=('!strip')" \
+  "$STILLGLASS_REPO_ROOT/packaging/arch/icon-theme/PKGBUILD"
+
 if grep -Eq '(^|[[:space:]])(sudo|pkexec)([[:space:]]|$)' \
   "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"; then
   printf 'FAIL: packaging must not escalate privileges\n' >&2

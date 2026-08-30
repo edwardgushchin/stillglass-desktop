@@ -3,6 +3,7 @@ pkgver=2026.08.27
 pkgrel=4
 pkgdesc='Stillglass icon family with orange folders and symbolic tray glyphs'
 arch=('any')
+options=('!strip')
 url='https://github.com/vinceliuice/WhiteSur-icon-theme'
 license=('GPL-3.0-or-later')
 depends=('hicolor-icon-theme')
