@@ -1,14 +1,14 @@
 pkgbase=stillglass-nautilus
 pkgname=(stillglass-nautilus stillglass-libnautilus-extension)
 pkgver=50.2.2
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url='https://apps.gnome.org/Nautilus/'
 license=('GPL-3.0-or-later')
 source=("stillglass-nautilus-$pkgver.tar")
 sha256sums=('SKIP')
 
-_stillglass_revision=c6592e9c7fce37ad685d0ba24720893955b7835d
+_stillglass_revision=0952fc68edf3fd951c56a36e5aa9601272fb48b7
 
 package_stillglass-nautilus() {
   pkgdesc='Stillglass downstream GNOME Files'
@@ -56,4 +56,3 @@ package_stillglass-libnautilus-extension() {
   printf '%s\n' "$_stillglass_revision" \
     >"$pkgdir/usr/share/stillglass/components/nautilus-library"
 }
-
