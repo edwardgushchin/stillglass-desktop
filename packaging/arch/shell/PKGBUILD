@@ -33,7 +33,7 @@ conflicts=('gnome-shell')
 source=("stillglass-shell-$pkgver.tar")
 sha256sums=('SKIP')
 
-_stillglass_revision=9e53101e46b7da39680dc189ddb8edc0248d31c3
+_stillglass_revision=fee3d5912219e2ec7e234cf1b6cae1589519698f
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
