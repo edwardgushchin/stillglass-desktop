@@ -6,6 +6,9 @@ STILLGLASS_TEST_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 STILLGLASS_REPO_ROOT="$(cd -- "$STILLGLASS_TEST_DIR/.." && pwd)"
 STILLGLASS_WORKSPACE_ROOT="$(cd -- "$STILLGLASS_REPO_ROOT/.." && pwd)"
 STILLGLASS_F5_RUNNER="$STILLGLASS_WORKSPACE_ROOT/.vscode/run-stillglass-shell.mjs"
+STILLGLASS_FITTSY_TEST="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/tests/shell/fittsy.js"
+STILLGLASS_WORKSPACE_JS="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/js/ui/workspace.js"
+STILLGLASS_WORKSPACE_BACKGROUND="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/src/shell-workspace-background.c"
 
 bash -n "$STILLGLASS_REPO_ROOT/scripts/stage.sh"
 bash -n "$STILLGLASS_REPO_ROOT/scripts/verify-stage.sh"
@@ -32,6 +35,28 @@ grep -Fq "'org.gnome.desktop.search-providers', 'disable-external', 'true'" \
   "$STILLGLASS_F5_RUNNER"
 grep -Fq "shellArgs.push('--headless', '--virtual-monitor=1280x800');" \
   "$STILLGLASS_F5_RUNNER"
+grep -Fq 'const devkitAutomationScript =' "$STILLGLASS_F5_RUNNER"
+grep -Fq "shellArgs.push('--automation-script', devkitAutomationScript);" \
+  "$STILLGLASS_F5_RUNNER"
+grep -Fq "const f5SessionModeName = 'stillglass-f5';" \
+  "$STILLGLASS_F5_RUNNER"
+grep -Fq "sessionModeDataDir, 'gnome-shell', 'modes'" \
+  "$STILLGLASS_F5_RUNNER"
+grep -Fq "components: f5SessionModeComponents" \
+  "$STILLGLASS_F5_RUNNER"
+grep -Fq '`--mode=${f5SessionModeName}`' \
+  "$STILLGLASS_F5_RUNNER"
+grep -Fq "sessionMode.parentMode === 'user'" \
+  "$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/js/ui/main.js"
+grep -Fq 'appGridWorkspaceBackgroundAllocation' "$STILLGLASS_FITTSY_TEST"
+grep -Fq 'appGridWorkspaceBackgroundBlurDisabled' "$STILLGLASS_FITTSY_TEST"
+grep -Fq 'hasDrawableAllocation = width > 0 && height > 0;' \
+  "$STILLGLASS_WORKSPACE_JS"
+grep -Fq 'if (height <= 0)' "$STILLGLASS_WORKSPACE_BACKGROUND"
+if grep -Fq "'--mode=user'" "$STILLGLASS_F5_RUNNER"; then
+  printf 'FAIL: F5 must use the isolated session mode without polkitAgent\n' >&2
+  exit 1
+fi
 grep -Fq "args.includes('--devkit')" \
   "$STILLGLASS_WORKSPACE_ROOT/.vscode/stillglass-f5-session.mjs"
 grep -Fq 'org.freedesktop.systemd1.Manager.Subscribe' \
