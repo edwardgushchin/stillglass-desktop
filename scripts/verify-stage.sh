@@ -91,11 +91,21 @@ verify_shell() {
 
 verify_nautilus() {
   local stage_dir
+  local schema
+  local default_zoom
   stage_dir="$(stage_directory nautilus)"
+  schema="$stage_dir/usr/share/glib-2.0/schemas/org.gnome.nautilus.gschema.xml"
 
   require_executable "$stage_dir/usr/bin/nautilus"
   require_file "$stage_dir/usr/lib/libnautilus-extension.so.4.1"
   require_file "$stage_dir/usr/share/applications/org.gnome.Nautilus.desktop"
+  require_file "$schema"
+  default_zoom="$(xmllint --xpath \
+    "string(//schema[@id='org.gnome.nautilus.icon-view']/key[@name='default-zoom-level']/default)" \
+    "$schema")"
+  [[ "$default_zoom" == "'small-plus'" ]] || {
+    die "staged Nautilus default grid zoom is $default_zoom, expected 'small-plus'"
+  }
   verify_manifest nautilus "$stage_dir"
   assert_no_broken_links "$stage_dir"
 }
@@ -119,22 +129,48 @@ verify_gtk() {
 verify_icons() {
   local stage_dir
   local icon_root
+  local base_theme
+  local overlay_theme
+  local folder_name
+  local folder_path
+  local resolved_folder
   local svg
   local svg_count=0
   local cache_count
   stage_dir="$(stage_directory icons)"
   icon_root="$stage_dir/usr/share/icons"
+  base_theme="$icon_root/Stillglass-firewatch-dark"
+  overlay_theme="$icon_root/Stillglass-firewatch-dark-Adwaita-panel"
 
-  require_file "$icon_root/Stillglass-firewatch-dark/index.theme"
-  require_file "$icon_root/Stillglass-firewatch-dark-Adwaita-panel/index.theme"
-  require_file "$icon_root/Stillglass-firewatch-dark/status/symbolic/stillglass-qbittorrent-tray-symbolic.svg"
+  require_file "$base_theme/index.theme"
+  require_file "$overlay_theme/index.theme"
+  grep -Fxq 'Inherits=Stillglass-firewatch-dark,hicolor' \
+    "$overlay_theme/index.theme" || {
+    die 'Adwaita panel overlay does not inherit the Firewatch base theme'
+  }
+  for folder_name in folder folder-documents folder-downloads folder-music \
+    folder-pictures folder-videos; do
+    folder_path="$base_theme/places/scalable/$folder_name.svg"
+    require_file "$folder_path"
+    resolved_folder="$(realpath -- "$folder_path")"
+    [[ "$resolved_folder" == "$base_theme/"* ]] || {
+      die "Firewatch folder resolves outside its theme: $folder_path"
+    }
+    xmllint --noout "$resolved_folder"
+    for color in '#F1A461' '#F7B36D' '#E16F33'; do
+      grep -Fq "$color" "$resolved_folder" || {
+        die "$folder_name is missing Firewatch color $color"
+      }
+    done
+  done
+  require_file "$base_theme/status/symbolic/stillglass-qbittorrent-tray-symbolic.svg"
   cache_count="$(find "$icon_root" -name icon-theme.cache -type f | wc -l)"
   [[ "$cache_count" == 6 ]] || die "expected 6 icon caches, found $cache_count"
 
   while IFS= read -r -d '' svg; do
     xmllint --noout "$svg"
     ((svg_count += 1))
-  done < <(find "$icon_root/Stillglass-firewatch-dark/status/symbolic" \
+  done < <(find "$base_theme/status/symbolic" \
     -name 'stillglass-*-tray-symbolic.svg' -type f -print0)
   [[ "$svg_count" == 6 ]] || die "expected 6 Stillglass tray glyphs, found $svg_count"
 

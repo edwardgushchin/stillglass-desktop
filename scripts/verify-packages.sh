@@ -71,6 +71,10 @@ require_package_file "$nautilus_library_package" 'usr/lib/libnautilus-extension.
 require_package_file "$gtk_package" 'usr/share/themes/Stillglass-Dark/index.theme'
 require_package_file "$icon_package" \
   'usr/share/icons/Stillglass-firewatch-dark-Adwaita-panel/index.theme'
+require_package_file "$icon_package" \
+  'usr/share/icons/Stillglass-firewatch-dark/places/scalable/folder.svg'
+require_package_file "$icon_package" \
+  'usr/share/icons/Stillglass-firewatch-dark/places/scalable/folder-documents.svg'
 
 for package in "${packages[@]}"; do
   if bsdtar -tf "$package" | grep -Fq '.stillglass-component'; then
