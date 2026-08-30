@@ -28,6 +28,14 @@ grep -Fq "path.join(configDir, 'gtk-4.0')" "$STILLGLASS_F5_RUNNER"
 grep -Fq 'gtk-icon-theme-name=${stillglassIconTheme}' "$STILLGLASS_F5_RUNNER"
 grep -Fq "'org.gnome.nautilus.icon-view', 'default-zoom-level'," \
   "$STILLGLASS_F5_RUNNER"
+grep -Fq "'org.gnome.desktop.search-providers', 'disable-external', 'true'" \
+  "$STILLGLASS_F5_RUNNER"
+grep -Fq "shellArgs.push('--headless', '--virtual-monitor=1280x800');" \
+  "$STILLGLASS_F5_RUNNER"
+grep -Fq "args.includes('--devkit')" \
+  "$STILLGLASS_WORKSPACE_ROOT/.vscode/stillglass-f5-session.mjs"
+grep -Fq 'org.freedesktop.systemd1.Manager.Subscribe' \
+  "$STILLGLASS_WORKSPACE_ROOT/.vscode/stillglass-f5-session.mjs"
 if grep -Fq 'gtk-application-prefer-dark-theme' "$STILLGLASS_F5_RUNNER"; then
   printf 'FAIL: F5 must use color-scheme instead of unsupported libadwaita GTK setting\n' >&2
   exit 1
