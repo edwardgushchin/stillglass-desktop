@@ -9,7 +9,15 @@ STILLGLASS_F5_RUNNER="$STILLGLASS_WORKSPACE_ROOT/.vscode/run-stillglass-shell.mj
 
 bash -n "$STILLGLASS_REPO_ROOT/scripts/stage.sh"
 bash -n "$STILLGLASS_REPO_ROOT/scripts/verify-stage.sh"
+bash -n "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
 node --check "$STILLGLASS_F5_RUNNER"
+
+grep -Fq 'readonly STILLGLASS_MIN_FAKEROOT_VERSION=2.1' \
+  "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
+grep -Fq 'STILLGLASS_FAKEROOT_PATH' \
+  "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
+grep -Fq 'FAKEROOTDONTTRYCHOWN=1 \' \
+  "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
 
 grep -Fq "const stillglassIconTheme =" "$STILLGLASS_F5_RUNNER"
 grep -Fq "'Stillglass-firewatch-dark-Adwaita-panel'" "$STILLGLASS_F5_RUNNER"
@@ -18,6 +26,10 @@ grep -Fq "path.join(configDir, 'gtk-4.0')" "$STILLGLASS_F5_RUNNER"
 grep -Fq 'gtk-icon-theme-name=${stillglassIconTheme}' "$STILLGLASS_F5_RUNNER"
 grep -Fq "'org.gnome.nautilus.icon-view', 'default-zoom-level'," \
   "$STILLGLASS_F5_RUNNER"
+if grep -Fq 'gtk-application-prefer-dark-theme' "$STILLGLASS_F5_RUNNER"; then
+  printf 'FAIL: F5 must use color-scheme instead of unsupported libadwaita GTK setting\n' >&2
+  exit 1
+fi
 
 expected_components=$'shell\nnautilus\ngtk\nicons'
 actual_components="$($STILLGLASS_REPO_ROOT/scripts/stage.sh --list)"

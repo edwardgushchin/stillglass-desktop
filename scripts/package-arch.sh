@@ -7,8 +7,10 @@ STILLGLASS_REPO_ROOT="$(cd -- "$STILLGLASS_SCRIPT_DIR/.." && pwd)"
 STILLGLASS_STAGE_ROOT="${STILLGLASS_STAGE_ROOT:-$STILLGLASS_REPO_ROOT/dist/stage}"
 STILLGLASS_PACKAGE_ROOT="${STILLGLASS_PACKAGE_ROOT:-$STILLGLASS_REPO_ROOT/dist/packages/arch}"
 STILLGLASS_PACKAGING_ROOT="$STILLGLASS_REPO_ROOT/packaging/arch"
+STILLGLASS_FAKEROOT_PATH="${STILLGLASS_FAKEROOT_PATH:-}"
 
 readonly STILLGLASS_COMPONENTS=(shell nautilus gtk-theme icon-theme)
+readonly STILLGLASS_MIN_FAKEROOT_VERSION=2.1
 
 usage() {
   cat <<'EOF'
@@ -20,6 +22,7 @@ does not install packages or escalate privileges.
 Optional environment:
   STILLGLASS_STAGE_ROOT    Staging directory (default: ./dist/stage)
   STILLGLASS_PACKAGE_ROOT  Package output (default: ./dist/packages/arch)
+  STILLGLASS_FAKEROOT_PATH Directory containing compatible fakeroot and faked
 EOF
 }
 
@@ -30,6 +33,34 @@ die() {
 
 require_command() {
   command -v "$1" >/dev/null 2>&1 || die "required command is missing: $1"
+}
+
+configure_fakeroot() {
+  local fakeroot_version
+  local version_comparison
+
+  if [[ -n "$STILLGLASS_FAKEROOT_PATH" ]]; then
+    STILLGLASS_FAKEROOT_PATH="$(realpath -e -- "$STILLGLASS_FAKEROOT_PATH")"
+    [[ -x "$STILLGLASS_FAKEROOT_PATH/fakeroot" ]] || {
+      die "fakeroot is missing below $STILLGLASS_FAKEROOT_PATH"
+    }
+    [[ -x "$STILLGLASS_FAKEROOT_PATH/faked" ]] || {
+      die "faked is missing below $STILLGLASS_FAKEROOT_PATH"
+    }
+    PATH="$STILLGLASS_FAKEROOT_PATH:$PATH"
+    export PATH
+  fi
+
+  require_command fakeroot
+  fakeroot_version="$(fakeroot -v | awk '$1 == "fakeroot" && $2 == "version" { print $3; exit }')"
+  [[ -n "$fakeroot_version" ]] || die 'cannot determine fakeroot version'
+  version_comparison="$(vercmp "$fakeroot_version" "$STILLGLASS_MIN_FAKEROOT_VERSION")"
+  ((version_comparison >= 0)) || {
+    die "fakeroot $fakeroot_version is unsupported; need $STILLGLASS_MIN_FAKEROOT_VERSION or newer"
+  }
+
+  printf 'Using fakeroot %s from %s\n' \
+    "$fakeroot_version" "$(command -v fakeroot)"
 }
 
 reset_package_root() {
@@ -73,9 +104,8 @@ build_recipe() {
 
   (
     cd -- "$recipe_dir"
-    # makepkg already records root ownership through fakeroot. Avoid a real
-    # chown probe while its ELF tidy pass is active: recent fakeroot
-    # otherwise reports an invalid IPC payload even though the archive succeeds.
+    # makepkg already records root ownership through fakeroot; avoid a real
+    # chown probe while its ELF tidy pass is active.
     FAKEROOTDONTTRYCHOWN=1 \
       PKGDEST="$STILLGLASS_PACKAGE_ROOT" \
       makepkg --clean --cleanbuild --force
@@ -95,6 +125,8 @@ fi
 require_command makepkg
 require_command realpath
 require_command tar
+require_command vercmp
+configure_fakeroot
 
 "$STILLGLASS_SCRIPT_DIR/verify-stage.sh"
 reset_package_root
