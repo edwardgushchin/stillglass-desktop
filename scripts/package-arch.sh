@@ -36,6 +36,7 @@ require_command() {
 }
 
 configure_fakeroot() {
+  local faked_capabilities
   local fakeroot_version
   local version_comparison
 
@@ -52,14 +53,19 @@ configure_fakeroot() {
   fi
 
   require_command fakeroot
+  require_command faked
   fakeroot_version="$(fakeroot -v | awk '$1 == "fakeroot" && $2 == "version" { print $3; exit }')"
   [[ -n "$fakeroot_version" ]] || die 'cannot determine fakeroot version'
   version_comparison="$(vercmp "$fakeroot_version" "$STILLGLASS_MIN_FAKEROOT_VERSION")"
   ((version_comparison >= 0)) || {
     die "fakeroot $fakeroot_version is unsupported; need $STILLGLASS_MIN_FAKEROOT_VERSION or newer"
   }
+  faked_capabilities="$(LC_ALL=C faked --help 2>&1 || true)"
+  [[ "$faked_capabilities" == *'options for fakeroot: --port'* ]] || {
+    die "fakeroot $fakeroot_version must use the TCP IPC backend"
+  }
 
-  printf 'Using fakeroot %s from %s\n' \
+  printf 'Using fakeroot %s (TCP IPC) from %s\n' \
     "$fakeroot_version" "$(command -v fakeroot)"
 }
 

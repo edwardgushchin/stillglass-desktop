@@ -16,6 +16,8 @@ grep -Fq 'readonly STILLGLASS_MIN_FAKEROOT_VERSION=2.1' \
   "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
 grep -Fq 'STILLGLASS_FAKEROOT_PATH' \
   "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
+grep -Fq 'options for fakeroot: --port' \
+  "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
 grep -Fq 'FAKEROOTDONTTRYCHOWN=1 \' \
   "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
 
