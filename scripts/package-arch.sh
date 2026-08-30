@@ -73,7 +73,11 @@ build_recipe() {
 
   (
     cd -- "$recipe_dir"
-    PKGDEST="$STILLGLASS_PACKAGE_ROOT" \
+    # makepkg already records root ownership through fakeroot. Avoid a real
+    # chown probe while its ELF tidy pass is active: recent fakeroot
+    # otherwise reports an invalid IPC payload even though the archive succeeds.
+    FAKEROOTDONTTRYCHOWN=1 \
+      PKGDEST="$STILLGLASS_PACKAGE_ROOT" \
       makepkg --clean --cleanbuild --force
   )
 }
@@ -106,4 +110,3 @@ for component in "${STILLGLASS_COMPONENTS[@]}"; do
 done
 
 "$STILLGLASS_SCRIPT_DIR/verify-packages.sh"
-
