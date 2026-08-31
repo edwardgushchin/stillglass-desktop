@@ -65,6 +65,7 @@ jobs:
           repository: edwardgushchin/stillglass-shell
           ref: ${{ steps.lock.outputs.shell }}
           path: stillglass-shell
+          fetch-depth: 0
 
       - name: Check out Stillglass Nautilus
         uses: actions/checkout@v7
@@ -72,6 +73,7 @@ jobs:
           repository: edwardgushchin/stillglass-nautilus
           ref: ${{ steps.lock.outputs.nautilus }}
           path: stillglass-nautilus
+          fetch-depth: 0
 
       - name: Check out Stillglass GTK theme
         uses: actions/checkout@v7
@@ -79,6 +81,7 @@ jobs:
           repository: edwardgushchin/stillglass-gtk-theme
           ref: ${{ steps.lock.outputs.gtk }}
           path: stillglass-gtk-theme
+          fetch-depth: 0
 
       - name: Check out Stillglass icon theme
         uses: actions/checkout@v7
@@ -86,6 +89,7 @@ jobs:
           repository: edwardgushchin/stillglass-icon-theme
           ref: ${{ steps.lock.outputs.icons }}
           path: stillglass-icon-theme
+          fetch-depth: 0
 
       - name: Restore workspace branch and upstream contracts
         shell: bash
