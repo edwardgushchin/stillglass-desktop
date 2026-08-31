@@ -38,9 +38,13 @@
 
 <p align="center"><a href="README.ru.md">Русская версия</a></p>
 
-## 📸 Screenshots
+## 🚀 About
 
-These are direct captures of the isolated 1280×800 Stillglass F5 scene, not mockups. No parent-desktop windows or user data are present. Together they cover every repository-owned visual layer: GNOME Shell surfaces, the native dock, overview and app grid, Files, GTK styling, the icon family and shared context-menu language. The `stillglass-desktop` integrator has no separate UI. The Firewatch wallpaper is supplied only as an authorized F5 backdrop and is not distributed by Stillglass.
+Stillglass is a downstream GNOME desktop family that makes a selected set of independent Linux components behave and look like one system. It coordinates GNOME Shell, Files, the GTK 3/4 visual layer, libadwaita-facing surfaces and an icon family around a shared interaction and visual contract.
+
+The project is not a Linux distribution and is not a collection of loosely configured extensions. The behavior that defines the accepted desktop is owned by focused source changes, design tokens, integration tests, reproducible staging, native packages and a guarded rollback path.
+
+## 📸 Screenshots
 
 <p align="center">
   <img src="assets/screenshots/desktop-and-dock.png" alt="Stillglass desktop with the unified top panel and native dock" width="100%">
@@ -86,12 +90,6 @@ These are direct captures of the isolated 1280×800 Stillglass F5 scene, not moc
     </td>
   </tr>
 </table>
-
-## 🚀 About
-
-Stillglass is a downstream GNOME desktop family that makes a selected set of independent Linux components behave and look like one system. It coordinates GNOME Shell, Files, the GTK 3/4 visual layer, libadwaita-facing surfaces and an icon family around a shared interaction and visual contract.
-
-The project is not a Linux distribution and is not a collection of loosely configured extensions. The behavior that defines the accepted desktop is owned by focused source changes, design tokens, integration tests, reproducible staging, native packages and a guarded rollback path.
 
 ## 🧭 Philosophy
 
