@@ -17,6 +17,9 @@ Gio._promisify(Shell.Screenshot.prototype, 'screenshot');
 
 const OUTPUT_DIR = GLib.getenv('STILLGLASS_GALLERY_OUTPUT_DIR');
 const BTN_RIGHT = Clutter.BUTTON_SECONDARY;
+const NAUTILUS_CAPTURE_WIDTH = 900;
+const NAUTILUS_CAPTURE_HEIGHT = 580;
+const PRIVATE_MOUNT_ROOTS = ['/run/media', '/media', '/mnt'];
 const POPUP_TYPES = new Set([
     Meta.WindowType.MENU,
     Meta.WindowType.DROPDOWN_MENU,
@@ -56,6 +59,19 @@ function writeFixtureFile(parent, name, contents) {
         null);
 }
 
+function copyFixtureFile(source, destination) {
+    if (source.query_file_type(Gio.FileQueryInfoFlags.NONE, null) !==
+        Gio.FileType.REGULAR)
+        throw new Error(`Required F5 fixture source is missing: ${source.get_path()}`);
+
+    ensureDirectory(destination.get_parent());
+    source.copy(
+        destination,
+        Gio.FileCopyFlags.OVERWRITE,
+        null,
+        null);
+}
+
 function createFixture() {
     const runtimeDir = GLib.getenv('XDG_RUNTIME_DIR');
     if (!runtimeDir || !GLib.path_is_absolute(runtimeDir))
@@ -66,7 +82,12 @@ function createFixture() {
         `stillglass-readme-gallery-${GLib.get_real_time()}`,
     ]));
     const showcase = root.get_child('Stillglass Showcase');
-    ensureDirectory(showcase);
+    const config = root.get_child('.config');
+    const cache = root.get_child('.cache');
+    const state = root.get_child('.local').get_child('state');
+    const data = root.get_child('.local').get_child('share');
+    for (const directory of [showcase, config, cache, state, data])
+        ensureDirectory(directory);
 
     for (const name of [
         'Design',
@@ -90,7 +111,40 @@ function createFixture() {
         'Release checklist.txt',
         'Stage, test, inspect, publish.\n');
 
-    return {root, showcase};
+    const sharedConfigDir = GLib.getenv('XDG_CONFIG_HOME');
+    if (!sharedConfigDir || !GLib.path_is_absolute(sharedConfigDir))
+        throw new Error('Isolated F5 XDG_CONFIG_HOME is unavailable');
+
+    copyFixtureFile(
+        Gio.File.new_for_path(GLib.build_filenamev([
+            sharedConfigDir,
+            'glib-2.0',
+            'settings',
+            'keyfile',
+        ])),
+        config.get_child('glib-2.0').get_child('settings').get_child('keyfile'));
+    copyFixtureFile(
+        Gio.File.new_for_path(GLib.build_filenamev([
+            sharedConfigDir,
+            'gtk-4.0',
+            'settings.ini',
+        ])),
+        config.get_child('gtk-4.0').get_child('settings.ini'));
+
+    const bookmarks = [
+        'Design',
+        'Documents',
+        'Packages',
+        'Wallpapers',
+    ].map(name => `${showcase.get_child(name).get_uri()} ${name}`).join('\n') +
+        '\n';
+    for (const gtkVersion of ['gtk-3.0', 'gtk-4.0']) {
+        const gtkConfig = config.get_child(gtkVersion);
+        ensureDirectory(gtkConfig);
+        writeFixtureFile(gtkConfig, 'bookmarks', bookmarks);
+    }
+
+    return {root, showcase, config, cache, state, data};
 }
 
 function removeTree(file) {
@@ -162,16 +216,45 @@ function findNautilusPopup(parent) {
             window.get_transient_for?.() === parent);
 }
 
-async function launchNautilus(fixtureRoot, showcase) {
+function createIsolatedNautilusCommand(showcase) {
+    const runtimeDir = GLib.getenv('XDG_RUNTIME_DIR');
+    if (!runtimeDir || !GLib.path_is_absolute(runtimeDir))
+        throw new Error('Nested XDG_RUNTIME_DIR is unavailable');
+
+    const devRoot = GLib.path_get_dirname(runtimeDir);
+    const command = [
+        '/usr/bin/bwrap',
+        '--die-with-parent',
+        '--ro-bind', '/', '/',
+        '--proc', '/proc',
+        '--dev-bind', '/dev', '/dev',
+        '--bind', devRoot, devRoot,
+    ];
+
+    for (const mountRoot of PRIVATE_MOUNT_ROOTS) {
+        if (GLib.file_test(mountRoot, GLib.FileTest.IS_DIR))
+            command.push('--tmpfs', mountRoot);
+    }
+
+    command.push(
+        '--',
+        'nautilus',
+        '--new-window',
+        showcase.get_path());
+    return command;
+}
+
+async function launchNautilus(fixture, showcase) {
     const launcher = new Gio.SubprocessLauncher({
         flags: Gio.SubprocessFlags.NONE,
     });
-    launcher.setenv('HOME', fixtureRoot.get_path(), true);
-    launcher.spawnv([
-        'nautilus',
-        '--new-window',
-        showcase.get_path(),
-    ]);
+    launcher.setenv('HOME', fixture.root.get_path(), true);
+    launcher.setenv('XDG_CONFIG_HOME', fixture.config.get_path(), true);
+    launcher.setenv('XDG_CACHE_HOME', fixture.cache.get_path(), true);
+    launcher.setenv('XDG_STATE_HOME', fixture.state.get_path(), true);
+    launcher.setenv('XDG_DATA_HOME', fixture.data.get_path(), true);
+    launcher.setenv('GVFS_REMOTE_VOLUME_MONITOR_IGNORE', '1', true);
+    launcher.spawnv(createIsolatedNautilusCommand(showcase));
 
     const window = await waitUntil(findNautilusWindow);
     if (!window)
@@ -179,21 +262,15 @@ async function launchNautilus(fixtureRoot, showcase) {
 
     window.unmaximize();
     await Scripting.sleep(250);
-    window.move_resize_frame(true, 310, 100, 660, 560);
+    window.move_resize_frame(
+        true,
+        Math.floor((1280 - NAUTILUS_CAPTURE_WIDTH) / 2),
+        90,
+        NAUTILUS_CAPTURE_WIDTH,
+        NAUTILUS_CAPTURE_HEIGHT);
     await Scripting.sleep(500);
     window.activate(global.get_current_time());
     await Scripting.sleep(250);
-
-    const seat = global.stage.context.get_backend().get_default_seat();
-    const keyboard = seat.create_virtual_device(
-        Clutter.InputDeviceType.KEYBOARD_DEVICE);
-    let time = GLib.get_monotonic_time();
-    keyboard.notify_keyval(time, Clutter.KEY_F9, Clutter.KeyState.PRESSED);
-    keyboard.notify_keyval(
-        time + 1000,
-        Clutter.KEY_F9,
-        Clutter.KeyState.RELEASED);
-    await Scripting.sleep(350);
     await Scripting.waitLeisure();
     return window;
 }
@@ -204,9 +281,9 @@ async function openNautilusContextMenu(window) {
         Clutter.InputDeviceType.POINTER_DEVICE);
     const frame = window.get_frame_rect();
     const points = [
-        [frame.x + 330, frame.y + 165],
-        [frame.x + 470, frame.y + 165],
-        [frame.x + 610, frame.y + 165],
+        [frame.x + 675, frame.y + 135],
+        [frame.x + 540, frame.y + 135],
+        [frame.x + 405, frame.y + 135],
         [frame.x + frame.width - 160, frame.y + frame.height - 140],
     ];
 
@@ -244,7 +321,10 @@ function getBusOwnerPid(name) {
             null);
         return reply.deepUnpack()[0];
     } catch (error) {
-        if (error.matches(Gio.DBusError, Gio.DBusError.NAME_HAS_NO_OWNER))
+        if (error.matches(Gio.DBusError, Gio.DBusError.NAME_HAS_NO_OWNER) ||
+            error.matches(
+                Gio.DBusError,
+                Gio.DBusError.UNIX_PROCESS_ID_UNKNOWN))
             return null;
         throw error;
     }
@@ -305,7 +385,7 @@ export async function run() {
     try {
         await stopNautilus();
         const nautilusWindow = await launchNautilus(
-            fixture.root, fixture.showcase);
+            fixture, fixture.showcase);
         await capture('files-and-icons.png');
 
         Main.overview.show();

@@ -60,9 +60,9 @@ Stillglass не является отдельным дистрибутивом L
       <sub>Календарь и уведомления</sub>
     </td>
     <td width="50%" align="center">
-      <img src="assets/screenshots/overview-and-dock.png" alt="Обзор Stillglass с нативным доком" width="100%">
+      <img src="assets/screenshots/overview-and-dock.png" alt="Обзор Stillglass с нативным доком и стеклянной боковой панелью Files" width="100%">
       <br>
-      <sub>Overview и нативный док</sub>
+      <sub>Overview, нативный док и стеклянная боковая панель Files</sub>
     </td>
   </tr>
   <tr>
@@ -72,16 +72,16 @@ Stillglass не является отдельным дистрибутивом L
       <sub>Сетка приложений и семейство значков</sub>
     </td>
     <td width="50%" align="center">
-      <img src="assets/screenshots/files-and-icons.png" alt="Окно Files Stillglass с оранжевыми значками папок" width="100%">
+      <img src="assets/screenshots/files-and-icons.png" alt="Окно Files Stillglass со стеклянной боковой панелью и оранжевыми значками папок" width="100%">
       <br>
-      <sub>Files, поверхности GTK и палитра папок</sub>
+      <sub>Стеклянная боковая панель Files, поверхности GTK и оранжевая палитра папок</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/screenshots/file-context-menu.png" alt="Файловое контекстное меню Stillglass в Files" width="100%">
+      <img src="assets/screenshots/file-context-menu.png" alt="Контекстное меню папки Stillglass рядом со стеклянной боковой панелью Files" width="100%">
       <br>
-      <sub>Контекстное меню Files</sub>
+      <sub>Контекстное меню и стеклянная боковая панель Files</sub>
     </td>
     <td width="50%" align="center">
       <img src="assets/screenshots/desktop-context-menu.png" alt="Контекстное меню рабочего стола Stillglass на фоне обоев Firewatch" width="100%">

@@ -60,9 +60,9 @@ The project is not a Linux distribution and is not a collection of loosely confi
       <sub>Calendar and notifications</sub>
     </td>
     <td width="50%" align="center">
-      <img src="assets/screenshots/overview-and-dock.png" alt="Stillglass overview with the native dock" width="100%">
+      <img src="assets/screenshots/overview-and-dock.png" alt="Stillglass overview with the native dock and Files glass sidebar" width="100%">
       <br>
-      <sub>Overview and native dock</sub>
+      <sub>Overview, native dock and Files glass sidebar</sub>
     </td>
   </tr>
   <tr>
@@ -72,16 +72,16 @@ The project is not a Linux distribution and is not a collection of loosely confi
       <sub>Application grid and icon family</sub>
     </td>
     <td width="50%" align="center">
-      <img src="assets/screenshots/files-and-icons.png" alt="Stillglass Files window with orange folder icons" width="100%">
+      <img src="assets/screenshots/files-and-icons.png" alt="Stillglass Files window with a glass sidebar and orange folder icons" width="100%">
       <br>
-      <sub>Files, GTK surfaces and folder palette</sub>
+      <sub>Files glass sidebar, GTK surfaces and orange folder palette</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/screenshots/file-context-menu.png" alt="Stillglass file context menu in Files" width="100%">
+      <img src="assets/screenshots/file-context-menu.png" alt="Stillglass folder context menu beside the Files glass sidebar" width="100%">
       <br>
-      <sub>Files context menu</sub>
+      <sub>Files context menu and glass sidebar</sub>
     </td>
     <td width="50%" align="center">
       <img src="assets/screenshots/desktop-context-menu.png" alt="Stillglass desktop context menu over the Firewatch wallpaper" width="100%">
