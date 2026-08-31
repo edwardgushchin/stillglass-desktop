@@ -25,6 +25,7 @@
 
 <p align="center">
   <a href="#-about">About</a> ·
+  <a href="#-screenshots">Screenshots</a> ·
   <a href="#-philosophy">Philosophy</a> ·
   <a href="#-the-experience">Experience</a> ·
   <a href="#-components">Components</a> ·
@@ -36,6 +37,55 @@
 </p>
 
 <p align="center"><a href="README.ru.md">Русская версия</a></p>
+
+## 📸 Screenshots
+
+These are direct captures of the isolated 1280×800 Stillglass F5 scene, not mockups. No parent-desktop windows or user data are present. Together they cover every repository-owned visual layer: GNOME Shell surfaces, the native dock, overview and app grid, Files, GTK styling, the icon family and shared context-menu language. The `stillglass-desktop` integrator has no separate UI. The Firewatch wallpaper is supplied only as an authorized F5 backdrop and is not distributed by Stillglass.
+
+<p align="center">
+  <img src="assets/screenshots/desktop-and-dock.png" alt="Stillglass desktop with the unified top panel and native dock" width="100%">
+  <br>
+  <sub>Unified desktop surface, top panel and native dock</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/calendar-and-notifications.png" alt="Stillglass calendar and notification surface" width="100%">
+      <br>
+      <sub>Calendar and notifications</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/overview-and-dock.png" alt="Stillglass overview with the native dock" width="100%">
+      <br>
+      <sub>Overview and native dock</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/application-grid.png" alt="Stillglass application grid and icon family" width="100%">
+      <br>
+      <sub>Application grid and icon family</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/files-and-icons.png" alt="Stillglass Files window with orange folder icons" width="100%">
+      <br>
+      <sub>Files, GTK surfaces and folder palette</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/file-context-menu.png" alt="Stillglass file context menu in Files" width="100%">
+      <br>
+      <sub>Files context menu</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/desktop-context-menu.png" alt="Stillglass desktop context menu over the Firewatch wallpaper" width="100%">
+      <br>
+      <sub>Matching Shell desktop menu</sub>
+    </td>
+  </tr>
+</table>
 
 ## 🚀 About
 

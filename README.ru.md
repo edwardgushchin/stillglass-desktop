@@ -25,6 +25,7 @@
 
 <p align="center">
   <a href="#-о-проекте">О проекте</a> ·
+  <a href="#-скриншоты">Скриншоты</a> ·
   <a href="#-философия">Философия</a> ·
   <a href="#-пользовательский-опыт">Возможности</a> ·
   <a href="#-компоненты">Компоненты</a> ·
@@ -36,6 +37,55 @@
 </p>
 
 <p align="center"><a href="README.md">English version</a></p>
+
+## 📸 Скриншоты
+
+Это прямые снимки изолированной F5-сцены Stillglass размером 1280×800, а не макеты. В них нет окон или пользовательских данных родительского рабочего стола. Вместе они показывают все визуальные слои, которыми владеет проект: поверхности GNOME Shell, нативный док, overview и сетку приложений, Files, оформление GTK, семейство значков и общий язык контекстных меню. У интегратора `stillglass-desktop` нет отдельного интерфейса. Обои Firewatch передаются только как разрешённый фон F5-сцены и не распространяются вместе со Stillglass.
+
+<p align="center">
+  <img src="assets/screenshots/desktop-and-dock.png" alt="Рабочий стол Stillglass с единой верхней панелью и нативным доком" width="100%">
+  <br>
+  <sub>Единая поверхность рабочего стола, верхняя панель и нативный док</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/calendar-and-notifications.png" alt="Календарь и уведомления Stillglass" width="100%">
+      <br>
+      <sub>Календарь и уведомления</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/overview-and-dock.png" alt="Обзор Stillglass с нативным доком" width="100%">
+      <br>
+      <sub>Overview и нативный док</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/application-grid.png" alt="Сетка приложений Stillglass и семейство значков" width="100%">
+      <br>
+      <sub>Сетка приложений и семейство значков</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/files-and-icons.png" alt="Окно Files Stillglass с оранжевыми значками папок" width="100%">
+      <br>
+      <sub>Files, поверхности GTK и палитра папок</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/file-context-menu.png" alt="Файловое контекстное меню Stillglass в Files" width="100%">
+      <br>
+      <sub>Контекстное меню Files</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/desktop-context-menu.png" alt="Контекстное меню рабочего стола Stillglass на фоне обоев Firewatch" width="100%">
+      <br>
+      <sub>Согласованное меню рабочего стола Shell</sub>
+    </td>
+  </tr>
+</table>
 
 ## 🚀 О проекте
 
