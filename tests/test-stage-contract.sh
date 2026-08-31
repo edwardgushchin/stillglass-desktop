@@ -8,6 +8,7 @@ STILLGLASS_WORKSPACE_ROOT="$(cd -- "$STILLGLASS_REPO_ROOT/.." && pwd)"
 STILLGLASS_F5_RUNNER="$STILLGLASS_WORKSPACE_ROOT/.vscode/run-stillglass-shell.mjs"
 STILLGLASS_FITTSY_TEST="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/tests/shell/fittsy.js"
 STILLGLASS_BACKGROUND_MENU_TEST="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/tests/shell/backgroundMenuGlass.js"
+STILLGLASS_NAUTILUS_MENU_TEST="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/tests/shell/nautilusContextMenuGlass.js"
 STILLGLASS_APPLICATION_GLASS="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/js/ui/stillglass/applicationGlass.js"
 STILLGLASS_WORKSPACE_JS="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/js/ui/workspace.js"
 STILLGLASS_WORKSPACE_BACKGROUND="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/src/shell-workspace-background.c"
@@ -63,6 +64,10 @@ grep -Fq "backgroundMenuMetrics.itemFont === 'Adwaita Sans 14.666px'" \
   "$STILLGLASS_BACKGROUND_MENU_TEST"
 grep -Fq 'separatorLineWidth === 184 && separatorLineHeight === 1' \
   "$STILLGLASS_BACKGROUND_MENU_TEST"
+grep -Fq 'frame.width === 220 && frame.height === 179' \
+  "$STILLGLASS_NAUTILUS_MENU_TEST"
+grep -Fq 'nearlyEqual(effect.corner_radius, 14 * scale)' \
+  "$STILLGLASS_NAUTILUS_MENU_TEST"
 grep -Fq "record.material !== 'application'" \
   "$STILLGLASS_APPLICATION_GLASS"
 grep -Fq 'monitor >= monitorCount' "$STILLGLASS_APPLICATION_GLASS"
