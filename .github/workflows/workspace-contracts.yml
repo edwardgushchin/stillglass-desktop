@@ -1,0 +1,125 @@
+name: Workspace contracts
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workspace-contracts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  documentation:
+    name: Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out integration repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+
+      - name: Validate local Markdown links
+        run: node tests/check-markdown-links.mjs
+
+      - name: Lint Markdown
+        run: >-
+          pnpm dlx markdownlint-cli2@0.18.1
+          "README*.md"
+          "*.md"
+          "docs/**/*.md"
+          ".github/**/*.md"
+
+  integration:
+    name: Locked workspace
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out integration repository
+        uses: actions/checkout@v4
+        with:
+          path: stillglass-desktop
+
+      - name: Read locked revisions
+        id: lock
+        shell: bash
+        run: |
+          source stillglass-desktop/config/components.lock
+          {
+            echo "shell=${STILLGLASS_SHELL_REV}"
+            echo "nautilus=${STILLGLASS_NAUTILUS_REV}"
+            echo "gtk=${STILLGLASS_GTK_REV}"
+            echo "icons=${STILLGLASS_ICONS_REV}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Check out Stillglass Shell
+        uses: actions/checkout@v4
+        with:
+          repository: edwardgushchin/stillglass-shell
+          ref: ${{ steps.lock.outputs.shell }}
+          path: stillglass-shell
+
+      - name: Check out Stillglass Nautilus
+        uses: actions/checkout@v4
+        with:
+          repository: edwardgushchin/stillglass-nautilus
+          ref: ${{ steps.lock.outputs.nautilus }}
+          path: stillglass-nautilus
+
+      - name: Check out Stillglass GTK theme
+        uses: actions/checkout@v4
+        with:
+          repository: edwardgushchin/stillglass-gtk-theme
+          ref: ${{ steps.lock.outputs.gtk }}
+          path: stillglass-gtk-theme
+
+      - name: Check out Stillglass icon theme
+        uses: actions/checkout@v4
+        with:
+          repository: edwardgushchin/stillglass-icon-theme
+          ref: ${{ steps.lock.outputs.icons }}
+          path: stillglass-icon-theme
+
+      - name: Restore workspace branch and upstream contracts
+        shell: bash
+        run: |
+          source stillglass-desktop/config/upstreams.env
+          source stillglass-desktop/config/components.lock
+
+          prepare_component() {
+            local directory="$1"
+            local upstream="$2"
+            local branch="$3"
+            local revision="$4"
+
+            git -C "${directory}" remote add upstream "${upstream}"
+            git -C "${directory}" switch --force-create "${branch}" "${revision}"
+          }
+
+          prepare_component stillglass-shell +            "${STILLGLASS_SHELL_UPSTREAM}" +            "${STILLGLASS_SHELL_BRANCH}" +            "${STILLGLASS_SHELL_REV}"
+          prepare_component stillglass-nautilus +            "${STILLGLASS_NAUTILUS_UPSTREAM}" +            "${STILLGLASS_NAUTILUS_BRANCH}" +            "${STILLGLASS_NAUTILUS_REV}"
+          prepare_component stillglass-gtk-theme +            "${STILLGLASS_GTK_UPSTREAM}" +            "${STILLGLASS_GTK_BRANCH}" +            "${STILLGLASS_GTK_REV}"
+          prepare_component stillglass-icon-theme +            "${STILLGLASS_ICONS_UPSTREAM}" +            "${STILLGLASS_ICONS_BRANCH}" +            "${STILLGLASS_ICONS_REV}"
+
+      - name: Validate tracked shell scripts
+        shell: bash
+        run: |
+          while IFS= read -r script; do
+            bash -n "${script}"
+          done < <(find stillglass-desktop/scripts stillglass-desktop/tests +            -type f -name '*.sh' -print | sort)
+
+      - name: Validate repository layout
+        run: ./stillglass-desktop/tests/test-layout.sh
+
+      - name: Validate locked revisions
+        run: ./stillglass-desktop/tests/test-lock.sh
+
+      - name: Validate deployment contract
+        run: ./stillglass-desktop/tests/test-deployment-contract.sh
