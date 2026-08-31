@@ -1,6 +1,6 @@
 pkgname=stillglass-gtk-theme
 pkgver=2026.08.27
-pkgrel=3
+pkgrel=4
 pkgdesc='Stillglass GTK 3 and GTK 4 theme'
 arch=('any')
 url='https://github.com/vinceliuice/WhiteSur-gtk-theme'
@@ -9,7 +9,7 @@ provides=('stillglass-desktop-theme')
 source=("stillglass-gtk-theme-$pkgver.tar")
 sha256sums=('SKIP')
 
-_stillglass_revision=562e6f3f0e1830f8a027b7a0892ac006c041df46
+_stillglass_revision=fc25c917f6bc7e964c79b35fc46df421ea7a2596
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"

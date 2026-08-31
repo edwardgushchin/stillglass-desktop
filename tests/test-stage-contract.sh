@@ -7,12 +7,18 @@ STILLGLASS_REPO_ROOT="$(cd -- "$STILLGLASS_TEST_DIR/.." && pwd)"
 STILLGLASS_WORKSPACE_ROOT="$(cd -- "$STILLGLASS_REPO_ROOT/.." && pwd)"
 STILLGLASS_F5_RUNNER="$STILLGLASS_WORKSPACE_ROOT/.vscode/run-stillglass-shell.mjs"
 STILLGLASS_FITTSY_TEST="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/tests/shell/fittsy.js"
+STILLGLASS_BACKGROUND_MENU_TEST="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/tests/shell/backgroundMenuGlass.js"
+STILLGLASS_APPLICATION_GLASS="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/js/ui/stillglass/applicationGlass.js"
 STILLGLASS_WORKSPACE_JS="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/js/ui/workspace.js"
 STILLGLASS_WORKSPACE_BACKGROUND="$STILLGLASS_WORKSPACE_ROOT/stillglass-shell/src/shell-workspace-background.c"
+STILLGLASS_NAUTILUS_UTILITIES="$STILLGLASS_WORKSPACE_ROOT/stillglass-nautilus/src/nautilus-ui-utilities.c"
+STILLGLASS_NAUTILUS_DISPLAY_TEST="$STILLGLASS_WORKSPACE_ROOT/stillglass-nautilus/test/automated/display/test-context-menu-style.c"
+STILLGLASS_GTK_POPOVER_TEST="$STILLGLASS_WORKSPACE_ROOT/stillglass-gtk-theme/tests/test-stillglass-popovers.sh"
 
 bash -n "$STILLGLASS_REPO_ROOT/scripts/stage.sh"
 bash -n "$STILLGLASS_REPO_ROOT/scripts/verify-stage.sh"
 bash -n "$STILLGLASS_REPO_ROOT/scripts/package-arch.sh"
+bash -n "$STILLGLASS_GTK_POPOVER_TEST"
 node --check "$STILLGLASS_F5_RUNNER"
 
 grep -Fq 'readonly STILLGLASS_MIN_FAKEROOT_VERSION=2.1' \
@@ -53,6 +59,20 @@ grep -Fq 'appGridWorkspaceBackgroundBlurDisabled' "$STILLGLASS_FITTSY_TEST"
 grep -Fq 'hasDrawableAllocation = width > 0 && height > 0;' \
   "$STILLGLASS_WORKSPACE_JS"
 grep -Fq 'if (height <= 0)' "$STILLGLASS_WORKSPACE_BACKGROUND"
+grep -Fq "backgroundMenuMetrics.itemFont === 'Adwaita Sans 14.666px'" \
+  "$STILLGLASS_BACKGROUND_MENU_TEST"
+grep -Fq 'separatorLineWidth === 184 && separatorLineHeight === 1' \
+  "$STILLGLASS_BACKGROUND_MENU_TEST"
+grep -Fq "record.material !== 'application'" \
+  "$STILLGLASS_APPLICATION_GLASS"
+grep -Fq 'monitor >= monitorCount' "$STILLGLASS_APPLICATION_GLASS"
+grep -Fq 'NAUTILUS_CONTEXT_MENU_STYLE_CLASS' "$STILLGLASS_NAUTILUS_UTILITIES"
+grep -Fq 'gtk_popover_set_has_arrow (GTK_POPOVER (popover), FALSE);' \
+  "$STILLGLASS_NAUTILUS_UTILITIES"
+grep -Fq 'gtk_popover_get_has_arrow' "$STILLGLASS_NAUTILUS_DISPLAY_TEST"
+grep -Fq 'popover.menu.nautilus-context-menu' "$STILLGLASS_GTK_POPOVER_TEST"
+grep -Fq '$stillglass-menu-font-size: 11pt !default;' \
+  "$STILLGLASS_GTK_POPOVER_TEST"
 if grep -Fq "'--mode=user'" "$STILLGLASS_F5_RUNNER"; then
   printf 'FAIL: F5 must use the isolated session mode without polkitAgent\n' >&2
   exit 1

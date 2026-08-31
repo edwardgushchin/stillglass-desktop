@@ -106,6 +106,9 @@ verify_nautilus() {
   [[ "$default_zoom" == "'small-plus'" ]] || {
     die "staged Nautilus default grid zoom is $default_zoom, expected 'small-plus'"
   }
+  grep -aFq 'nautilus-context-menu' "$stage_dir/usr/bin/nautilus" || {
+    die 'staged Nautilus does not contain the context-menu style marker'
+  }
   verify_manifest nautilus "$stage_dir"
   assert_no_broken_links "$stage_dir"
 }
@@ -113,15 +116,33 @@ verify_nautilus() {
 verify_gtk() {
   local stage_dir
   local theme_dir
+  local gtk4_css
   stage_dir="$(stage_directory gtk)"
   theme_dir="$stage_dir/usr/share/themes/Stillglass-Dark"
+  gtk4_css="$theme_dir/gtk-4.0/gtk.css"
 
   require_file "$theme_dir/index.theme"
   require_file "$theme_dir/gtk-3.0/gtk.css"
-  require_file "$theme_dir/gtk-4.0/gtk.css"
+  require_file "$gtk4_css"
   grep -Fq 'Stillglass' "$theme_dir/index.theme" || {
     die "theme metadata is not branded Stillglass: $theme_dir/index.theme"
   }
+  for declaration in \
+    'popover.menu.nautilus-context-menu {' \
+    'font-family: "Adwaita Sans";' \
+    'font-size: 11pt;' \
+    'background-color: rgba(18, 19, 22, 0.58);' \
+    'min-width: 208px;' \
+    'padding: 6px;' \
+    'min-height: 19px;' \
+    'padding: 9px 12px;' \
+    'border-radius: 12px;' \
+    'margin-left: 6px;' \
+    'background-color: rgba(255, 255, 255, 0.14);'; do
+    grep -Fq "$declaration" "$gtk4_css" || {
+      die "staged GTK context-menu contract is missing: $declaration"
+    }
+  done
   verify_manifest gtk "$stage_dir"
   assert_no_broken_links "$stage_dir"
 }

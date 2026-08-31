@@ -1,14 +1,14 @@
 pkgbase=stillglass-nautilus
 pkgname=(stillglass-nautilus stillglass-libnautilus-extension)
 pkgver=50.2.2
-pkgrel=3
+pkgrel=4
 arch=('x86_64')
 url='https://apps.gnome.org/Nautilus/'
 license=('GPL-3.0-or-later')
 source=("stillglass-nautilus-$pkgver.tar")
 sha256sums=('SKIP')
 
-_stillglass_revision=84c947c951f2fe30f5db3d0e3381518cae10736a
+_stillglass_revision=816f7bf6cf6954d07d1b7e15920e4bc9ce8eab62
 
 package_stillglass-nautilus() {
   local source_path
