@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out integration repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out integration repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: stillglass-desktop
 
@@ -60,28 +60,28 @@ jobs:
           } >> "${GITHUB_OUTPUT}"
 
       - name: Check out Stillglass Shell
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: edwardgushchin/stillglass-shell
           ref: ${{ steps.lock.outputs.shell }}
           path: stillglass-shell
 
       - name: Check out Stillglass Nautilus
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: edwardgushchin/stillglass-nautilus
           ref: ${{ steps.lock.outputs.nautilus }}
           path: stillglass-nautilus
 
       - name: Check out Stillglass GTK theme
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: edwardgushchin/stillglass-gtk-theme
           ref: ${{ steps.lock.outputs.gtk }}
           path: stillglass-gtk-theme
 
       - name: Check out Stillglass icon theme
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: edwardgushchin/stillglass-icon-theme
           ref: ${{ steps.lock.outputs.icons }}
