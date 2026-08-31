@@ -1,0 +1,107 @@
+name: Ошибка / Bug report
+description: Сообщить о воспроизводимой проблеме в Stillglass.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт. Сначала проверьте существующие issues. Не публикуйте здесь пароли, токены, приватные ключи, персональные данные или сведения об уязвимости.
+
+  - type: checkboxes
+    id: prerequisites
+    attributes:
+      label: Предварительная проверка / Prerequisites
+      options:
+        - label: Я проверил существующие issues и не нашёл дубликат.
+          required: true
+        - label: Это не сообщение об уязвимости; для неё я воспользуюсь приватным каналом.
+          required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Компонент / Component
+      options:
+        - GNOME Shell and native integrations
+        - Nautilus / Files
+        - GTK theme or libadwaita-facing surfaces
+        - Icon theme
+        - Staging, packaging, installation or rollback
+        - Documentation or GitHub project
+        - Cross-component or unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: versions
+    attributes:
+      label: Версии / Versions
+      description: Укажите commit SHA компонентов или версии пакетов.
+      placeholder: |
+        stillglass-shell:
+        stillglass-nautilus:
+        stillglass-gtk-theme:
+        stillglass-icon-theme:
+        stillglass-desktop:
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Окружение / Environment
+      description: Укажите дистрибутив, архитектуру, GNOME, Wayland/X11 и значимые настройки.
+      placeholder: |
+        Distribution:
+        Architecture:
+        GNOME:
+        Session:
+        Monitors and scale:
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание / Description
+      description: Что произошло и почему это выглядит ошибкой?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Минимальное воспроизведение / Minimal reproduction
+      description: Перечислите точные шаги от чистого состояния.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение / Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Полные журналы / Complete logs
+      description: Приложите относящиеся к сценарию журналы без фильтрации ошибок и без секретов.
+      render: shell
+
+  - type: textarea
+    id: visual
+    attributes:
+      label: Визуальное подтверждение / Visual evidence
+      description: Для визуального или динамического дефекта приложите безопасный снимок или видео.
+
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: Я обязуюсь соблюдать правила поведения проекта.
+          required: true

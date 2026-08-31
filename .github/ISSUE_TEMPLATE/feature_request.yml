@@ -1,0 +1,78 @@
+name: Предложение / Feature request
+description: Предложить изменение UX/UI, интеграции, упаковки или документации.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Опишите пользовательскую потребность и минимальное изменение, которое её решает. Для downstream-изменения укажите, почему его нельзя реализовать меньшим слоем или передать upstream.
+
+  - type: checkboxes
+    id: prerequisites
+    attributes:
+      label: Предварительная проверка / Prerequisites
+      options:
+        - label: Я проверил существующие issues и discussions.
+          required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область / Area
+      options:
+        - Shell surfaces and interaction
+        - Native dock or system integration
+        - Nautilus / Files
+        - GTK theme or visual tokens
+        - Icon theme
+        - Staging, packaging, deployment or rollback
+        - Documentation or GitHub project
+        - Cross-component
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Потребность / User need
+      description: Что пользователь пытается сделать и чего сейчас не хватает?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предлагаемое изменение / Proposed change
+      description: Опишите поведение и наблюдаемый критерий готовности.
+    validations:
+      required: true
+
+  - type: textarea
+    id: consistency
+    attributes:
+      label: Влияние на консистентность / Consistency impact
+      description: Как предложение улучшает или сохраняет общий UX/UI-контракт?
+    validations:
+      required: true
+
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream reference
+      description: Ссылка на релевантную документацию, issue, commit или дизайн upstream.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы / Alternatives
+      description: Какие меньшие изменения, настройки, расширения или upstream-решения рассмотрены?
+
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: Я обязуюсь соблюдать правила поведения проекта.
+          required: true

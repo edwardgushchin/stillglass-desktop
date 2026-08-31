@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Вопросы и диагностика / Questions and troubleshooting
+    url: https://github.com/edwardgushchin/stillglass-desktop/discussions
+    about: Обсудить использование, настройку, диагностику или идею до оформления issue.
+  - name: Уязвимость / Security vulnerability
+    url: https://github.com/edwardgushchin/stillglass-desktop/security/advisories/new
+    about: Передать чувствительный отчёт приватно; не создавайте публичный issue.
+  - name: Документация / Documentation
+    url: https://github.com/edwardgushchin/stillglass-desktop#readme
+    about: Прочитать описание, состояние, сборку и карту документации.

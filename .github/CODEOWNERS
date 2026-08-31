@@ -1,0 +1,8 @@
+# Default ownership for the integration repository.
+* @edwardgushchin
+
+# Automation, packaging and deployment require maintainer review.
+/.github/workflows/ @edwardgushchin
+/packaging/ @edwardgushchin
+/scripts/ @edwardgushchin
+/integrations/ @edwardgushchin

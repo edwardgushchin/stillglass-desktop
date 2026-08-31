@@ -13,9 +13,8 @@
 - Do not modify the live desktop from build or test commands. Installation must
   be an explicit separate action with a backup and rollback path.
 - After interface changes, run relevant tests and perform visual QA with
-  `/home/cybervupsen/.local/bin/codex-screenshot` after its `--check` succeeds.
+  `codex-screenshot` after its `--check` succeeds.
 - Do not commit backups, screenshots from `/tmp`, credentials, local absolute
   home paths, generated package files or Codex diary data.
 - Use `pnpm` for any future Node.js tooling and ask before adding a production
   dependency.
-
